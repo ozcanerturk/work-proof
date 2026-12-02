@@ -1,0 +1,1841 @@
+{
+  "format": "kanit-destesi",
+  "version": 1,
+  "id": "math421-final",
+  "name": "MATH 421 · Final",
+  "_okuma": [
+    "Kanıt Çalışma destesi. kanit-calisma.html açılınca \"Deste yükle\" ile bu dosyayı seç.",
+    "Her kanıtın (proofs) soru metni (q), iskeleti (sk) ve bölümleri (parts) vardır. Bölümün başlığı label, iskelet parçası sk, cümleleri s listesidir.",
+    "Matematik LaTeX ile yazılır: satır içinde $...$, ayrı satırda $$...$$. JSON içinde ters eğik çizgi iki kez yazılır: \\|x\\| gibi.",
+    "Boşluk doldurma: [[doğru ;; yanlış 1 ;; yanlış 2 ## açıklama]]. İlk seçenek doğru cevaptır; ## sonrası isteğe bağlı Türkçe açıklamadır. Boşluk $...$ dışında durur.",
+    "Cümle yarıları: \" // \" cümleyi eşleştirme için ikiye böler; okurken görünmez.",
+    "İlerleme kanıt kimliğine (id) ve cümlenin sırasına bağlıdır. Aynı id ile yeniden yüklenen deste güncellenir, ilerleme korunur.",
+    "Alanların tam açıklaması README.md içinde."
+  ],
+  "how": "Liste PDF'in 2. sürümündeki (MATH421_Final_Hazirlik_v2.pdf) olasılığa göre dizildi: önce ★★★ (çok yüksek), sonra ★★ (yüksek), en sonda ★ (orta); kimlik PDF'teki soru numarasıdır (S3.4 = Soru 3.4). 2. sürümde gelenler: Bölüm 0 (S0.1–S0.14: iç çarpım, diklik, en yakın nokta, Bessel, Parseval) ve geçen yılın vize soruları S6.3–S6.5. Bölüm 4–5'in yıldızları derste işlenmesi koşuluyla; Bölüm 3 ve 6 bu yıl vize konusu. Sarı kutudaki iskelet PDF'teki “Fikir” bölümünden kısaltıldı: onu ezberle, sonra mavi kutudaki İngilizce ispatı iskeletten kâğıda kurmayı dene. En alttaki iki ek PDF'in sonundaki tanımlar ve teorem ifadeleri.\nSınavda: önce tanımı yaz · büyük teoremi adıyla söyle, hipotezlerini kontrol et · kilit satırı yaz · vektörün sıfır olduğunu göstermek için kendine dik olduğunu göster · operatör eşitliğinde aday + teklik.",
+  "proofs": [
+    {
+      "id": "S0.1",
+      "rank": 1,
+      "stars": 3,
+      "title": "$\\ell^p$ iç çarpım uzayı $\\iff p=2$",
+      "why": "Geçen yıl vizede soruldu (S5); bu yıl iç çarpım vizeye girmediği için final adayı. Normun iç çarpımdan gelmediğini göstermek için paralelkenar kuralını bozan tek bir $x,y$ çifti yeter.",
+      "src": "Kreyszig 3.1 · Ders notu Örnek 2.3 · Derste işlendi (11 Kasım) · Geçen yıl soruldu (vize S5)",
+      "q": "Show that $\\ell^p$, $1\\le p\\le\\infty$ (with its standard norm) is an inner product space if and only if $p=2$.\n*Hint: the parallelogram law.*",
+      "sk": "Araç paralelkenar kuralı: iç çarpımdan gelen her norm onu sağlar (lemma, iki satırlık hesap; tersi sınavda gerekmez). $p=2$: $\\langle x,y\\rangle=\\sum_nx_n\\overline{y_n}$ yaz, serinin yakınsadığını göster, aksiyomları kontrol et. $p\\ne2$: $x=(1,0,0,\\dots)$, $y=(0,1,0,\\dots)$ kuralı bozar; $1\\le p<\\infty$ için $2^{1+2/p}=4\\iff p=2$, $p=\\infty$ için $2\\ne4$ (ayrıca yaz, sık unutuluyor).",
+      "parts": [
+        {
+          "label": "Lemma.",
+          "sk": "Lemma: iç çarpımdan gelen norm paralelkenar kuralını sağlar; $\\|x\\pm y\\|^2$'yi aç, karma terimler sadeleşir.",
+          "s": [
+            "A norm induced by an inner product satisfies the [[parallelogram law ;; polarization identity ;; Pythagorean theorem ;; Cauchy–Schwarz inequality ## Normun iç çarpımdan gelip gelmediğini anlamanın aracı paralelkenar kuralı: iç çarpımdan gelen her norm onu sağlar.]]: // $$\\begin{aligned}\\|x+y\\|^2+\\|x-y\\|^2&=(\\|x\\|^2+\\langle x,y\\rangle+\\langle y,x\\rangle+\\|y\\|^2)\\\\&\\quad+(\\|x\\|^2-\\langle x,y\\rangle-\\langle y,x\\rangle+\\|y\\|^2)\\\\&=2(\\|x\\|^2+\\|y\\|^2).\\end{aligned}$$"
+          ]
+        },
+        {
+          "label": "($p=2$)",
+          "sk": "$\\langle x,y\\rangle=\\sum_nx_n\\overline{y_n}$; mutlak yakınsar: $|x_n\\overline{y_n}|\\le\\frac12(|x_n|^2+|y_n|^2)$; aksiyomlar; $\\langle x,x\\rangle^{1/2}=\\|x\\|_2$.",
+          "s": [
+            "For $x,y\\in\\ell^2$ put $\\langle x,y\\rangle=$ [[$\\sum_nx_n\\overline{y_n}$ ;; $\\sum_n\\overline{x_n}y_n$ ;; $\\sum_nx_ny_n$ ;; $\\sum_n|x_ny_n|$ ## İç çarpım birinci bileşende doğrusal, ikincide eşlenik-doğrusal: eşlenik ikinci dizide.]].",
+            "The series converges absolutely since [[$|x_n\\overline{y_n}|\\le\\tfrac12(|x_n|^2+|y_n|^2)$ ;; $|x_n\\overline{y_n}|\\le|x_n|+|y_n|$ ;; $x_n\\to0$ and $y_n\\to0$ ;; $\\sum_n|x_n|<\\infty$ ## $ab\\le\\frac12(a^2+b^2)$; sağdaki iki seri $x,y\\in\\ell^2$ olduğu için yakınsak.]].",
+            "It is linear in $x$, $\\langle y,x\\rangle=\\overline{\\langle x,y\\rangle}$, // and $\\langle x,x\\rangle=\\sum_n|x_n|^2\\ge0$ with equality iff $x=0$.",
+            "Since $\\langle x,x\\rangle^{1/2}=$ [[$\\|x\\|_2$ ;; $\\|x\\|_1$ ;; $\\|x\\|_\\infty$ ;; $\\|x\\|_2^2$]], // the norm of $\\ell^2$ is induced by this inner product."
+          ]
+        },
+        {
+          "label": "($p\\ne2$)",
+          "sk": "$x=(1,0,0,\\dots)$, $y=(0,1,0,\\dots)$: $\\|x\\|_p=\\|y\\|_p=1$, sağ taraf $4$. $1\\le p<\\infty$: $\\|x\\pm y\\|_p=2^{1/p}$, sol taraf $2^{1+2/p}$; $p=\\infty$: sol taraf $2$.",
+          "s": [
+            "Let [[$x=(1,0,0,\\dots)$, $y=(0,1,0,\\dots)$ ;; $x=y=(1,0,0,\\dots)$ ;; $x=(1,0,0,\\dots)$, $y=0$ ;; $x=(1,1,1,\\dots)$, $y=(1,0,0,\\dots)$ ## Standart seçim: iki birim vektör. $x=y$ ya da $y=0$ alınırsa kural her normda sağlanır; $(1,1,1,\\dots)$ ise $p<\\infty$ için $\\ell^p$'de değil.]].",
+            "Then $\\|x\\|_p=\\|y\\|_p=1$, // so $2(\\|x\\|^2+\\|y\\|^2)=4$.",
+            "If $1\\le p<\\infty$: $\\|x\\pm y\\|_p=$ [[$2^{1/p}$ ;; $2$ ;; $2^p$ ;; $1$ ## $x\\pm y=(1,\\pm1,0,\\dots)$: $(1^p+1^p)^{1/p}=2^{1/p}$.]], // so $\\|x+y\\|_p^2+\\|x-y\\|_p^2=2\\cdot2^{2/p}=2^{1+2/p}$, which equals $4=2^2$ iff $2/p=1$, i.e. $p=2$.",
+            "If $p=\\infty$: $\\|x\\pm y\\|_\\infty=$ [[$1$ ;; $2$ ;; $\\sqrt2$ ;; $0$ ## Sup normu: $(1,\\pm1,0,\\dots)$'nin en büyük mutlak koordinatı $1$.]], // so the left-hand side is $2\\ne4$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Sonuç: $p\\ne2$ için kural bozulur; lemmadan $\\ell^p$'nin normu hiçbir iç çarpımdan gelmez.",
+          "s": [
+            "Hence for $p\\ne2$ the parallelogram law fails, // and by the lemma the norm of $\\ell^p$ is [[not induced by any inner product ;; induced by an inner product ;; not complete ;; equivalent to $\\|\\cdot\\|_2$]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.2",
+      "rank": 2,
+      "stars": 3,
+      "title": "Schwarz ve üçgen eşitsizliği",
+      "why": "Dersin en temel eşitsizliği; neredeyse her ispatta kullanılıyor. Kilit seçim: $\\alpha=\\langle x,y\\rangle/\\langle y,y\\rangle$, $x$'in $y$ doğrultusundaki izdüşüm katsayısı.",
+      "src": "Kreyszig Lemma 3.2-1 · Ders notu Lemma 3.1 · Derste işlendi (11 Kasım)",
+      "q": "Let $X$ be an inner product space and $\\|x\\|=\\sqrt{\\langle x,x\\rangle}$. Prove:\n(a) $|\\langle x,y\\rangle|\\le\\|x\\|\\|y\\|$ for all $x,y$, with equality if and only if $\\{x,y\\}$ is linearly dependent;\n(b) $\\|x+y\\|\\le\\|x\\|+\\|y\\|$.\nConclude that $\\|\\cdot\\|$ is a norm on $X$.",
+      "sk": "(a) $y=0$ bariz. $y\\ne0$: $\\|x-\\alpha y\\|^2\\ge0$'ı aç, $\\alpha=\\langle x,y\\rangle/\\langle y,y\\rangle$ seç ($x$'in $y$ doğrultusundaki izdüşüm katsayısı); geriye $\\|x\\|^2-|\\langle x,y\\rangle|^2/\\|y\\|^2\\ge0$ kalır. Eşitlik ancak $x=\\alpha y$ iken. (Derste: $\\|x+ty\\|^2\\ge0$ polinomunun diskriminantı; iki ispat da tam puan alır.) (b) $\\|x+y\\|^2$'yi aç: orta terim $2\\operatorname{Re}\\langle x,y\\rangle\\le2|\\langle x,y\\rangle|$, sonra Schwarz. Normun diğer aksiyomları iç çarpımdan; zor olan yalnız üçgen eşitsizliği.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$y=0$ bariz; $y\\ne0$: $\\alpha=\\langle x,y\\rangle/\\langle y,y\\rangle$, $0\\le\\|x-\\alpha y\\|^2=\\|x\\|^2-|\\langle x,y\\rangle|^2/\\|y\\|^2$.",
+          "s": [
+            "If $y=0$, both sides are $0$ (and $\\{x,0\\}$ is dependent).",
+            "Let $y\\ne0$ and $\\alpha=$ [[$\\langle x,y\\rangle/\\langle y,y\\rangle$ ;; $\\langle y,x\\rangle/\\langle y,y\\rangle$ ;; $\\langle x,y\\rangle/\\|y\\|$ ;; $\\|x\\|/\\|y\\|$ ## $x$'in $y$ doğrultusundaki izdüşüm katsayısı: bu seçimle $\\overline{\\alpha}\\langle x,y\\rangle=\\alpha\\langle y,x\\rangle=|\\alpha|^2\\|y\\|^2=|\\langle x,y\\rangle|^2/\\|y\\|^2$.]].",
+            "Then $$0\\le\\|x-\\alpha y\\|^2=\\|x\\|^2-\\overline{\\alpha}\\langle x,y\\rangle-\\alpha\\langle y,x\\rangle+|\\alpha|^2\\|y\\|^2=\\|x\\|^2-\\frac{|\\langle x,y\\rangle|^2}{\\|y\\|^2},$$ // so $|\\langle x,y\\rangle|\\le\\|x\\|\\|y\\|$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Eşitlik $\\iff\\|x-\\alpha y\\|=0$, yani $x=\\alpha y$; tersine $x=cy$ ise eşitlik.",
+          "s": [
+            "Equality holds iff [[$\\|x-\\alpha y\\|=0$ ;; $\\alpha=0$ ;; $\\|x\\|=\\|y\\|$ ;; $\\langle x,y\\rangle=0$ ## Yukarıdaki özdeşlik: $\\|x\\|^2-|\\langle x,y\\rangle|^2/\\|y\\|^2=\\|x-\\alpha y\\|^2$.]], // i.e. $x=\\alpha y$.",
+            "Conversely, if $x=cy$, then $|\\langle x,y\\rangle|=|c|\\|y\\|^2=\\|x\\|\\|y\\|$. // So equality holds iff $x,y$ are [[linearly dependent ;; orthogonal ;; linearly independent ;; unit vectors]]."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$\\|x+y\\|^2=\\|x\\|^2+2\\operatorname{Re}\\langle x,y\\rangle+\\|y\\|^2$; $\\operatorname{Re}z\\le|z|$ ve Schwarz.",
+          "s": [
+            "Using [[$\\operatorname{Re}z\\le|z|$ ;; $|z|\\le\\operatorname{Re}z$ ;; $\\operatorname{Re}z=|z|$ ;; $\\operatorname{Re}z\\le\\operatorname{Im}z$ ## Orta terim $\\langle x,y\\rangle+\\langle y,x\\rangle=2\\operatorname{Re}\\langle x,y\\rangle\\le2|\\langle x,y\\rangle|$; sonra (a).]] and (a): // $$\\|x+y\\|^2=\\|x\\|^2+2\\operatorname{Re}\\langle x,y\\rangle+\\|y\\|^2\\le\\|x\\|^2+2\\|x\\|\\|y\\|+\\|y\\|^2=\\big(\\|x\\|+\\|y\\|\\big)^2.$$"
+          ]
+        },
+        {
+          "label": "Norm:",
+          "sk": "Aksiyomlar: $\\|x\\|\\ge0$, $\\|x\\|=0\\iff x=0$; $\\|\\alpha x\\|=|\\alpha|\\|x\\|$; üçgen eşitsizliği (b).",
+          "s": [
+            "$\\|x\\|\\ge0$ and $\\|x\\|=0\\iff x=0$ by the axioms; // $\\|\\alpha x\\|^2=\\alpha\\overline{\\alpha}\\langle x,x\\rangle=$ [[$|\\alpha|^2\\|x\\|^2$ ;; $\\alpha^2\\|x\\|^2$ ;; $|\\alpha|\\|x\\|^2$ ;; $\\overline{\\alpha}^2\\|x\\|^2$ ## Skaler birinci bileşenden olduğu gibi, ikinciden eşleniğiyle çıkar: $\\alpha\\overline{\\alpha}=|\\alpha|^2$.]]; and (b) is the triangle inequality."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.6",
+      "rank": 3,
+      "stars": 3,
+      "title": "En yakın nokta teoremi (minimizing vector)",
+      "why": "Bölümün en önemli ispatı; derste baştan sona yapıldı. Her hipotezin nerede kullanıldığını bil: konveks (orta nokta $M$'de), tam (limit $M$'de), boş değil (infimum anlamlı).",
+      "src": "Kreyszig Teorem 3.3-1 · Ders notu Teorem 7.3 · Derste işlendi (12 Kasım)",
+      "q": "Let $X$ be an inner product space and $M\\ne\\emptyset$ a convex subset which is complete (in the metric induced by the inner product). Show that for every $x\\in X$ there exists a unique $y\\in M$ such that $$\\|x-y\\|=\\delta:=\\inf_{\\tilde y\\in M}\\|x-\\tilde y\\|.$$",
+      "sk": "(1) İnfimumun tanımından $\\|x-y_k\\|\\to\\delta$ olan bir $(y_k)\\subseteq M$ dizisi seç. (2) Cauchy: paralelkenar kuralını $u=x-y_k$, $v=x-y_l$'ye uygula; $u+v=2(x-\\frac{y_k+y_l}2)$ ve konvekslikten $\\frac{y_k+y_l}2\\in M$, dolayısıyla $\\|x-\\frac{y_k+y_l}2\\|\\ge\\delta$; bu alt sınır $\\|y_k-y_l\\|^2$'yi sıfıra götürür. (3) $M$ tam $\\Rightarrow y_k\\to y\\in M$; normun sürekliliğinden $\\|x-y\\|=\\delta$. (4) Teklik: aynı paralelkenar hesabını iki minimize edici $y,y'$ için yap. Hipotezler: konveks (orta nokta), tam (limit), boş değil (infimum).",
+      "parts": [
+        {
+          "label": "",
+          "sk": "İnfimumdan $y_k\\in M$, $\\delta_k:=\\|x-y_k\\|\\to\\delta$; paralelkenar kuralı $u=x-y_k$, $v=x-y_l$'ye.",
+          "s": [
+            "Choose $y_k\\in M$ with $\\delta_k:=\\|x-y_k\\|\\to$ [[$\\delta$ ;; $0$ ;; $\\|x\\|$ ;; $\\infty$ ## İnfimumun tanımı: uzaklıkları $\\delta$'ya yaklaşan noktalar var. $\\|x-y_k\\|\\to0$ ancak $x\\in\\overline M$ ise olur.]].",
+            "The [[parallelogram law ;; polarization identity ;; Schwarz inequality ;; triangle inequality ## $\\|u+v\\|^2+\\|u-v\\|^2=2\\|u\\|^2+2\\|v\\|^2$: $u-v=y_l-y_k$ aranan fark, $u+v$ orta noktayı verir.]] applied to $u=x-y_k$, $v=x-y_l$ (so $u+v=2x-(y_k+y_l)$ and $u-v=y_l-y_k$) gives // $$\\|y_k-y_l\\|^2=2\\delta_k^2+2\\delta_l^2-4\\Big\\|x-\\frac{y_k+y_l}2\\Big\\|^2.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Konvekslik: $\\frac{y_k+y_l}2\\in M\\Rightarrow\\|x-\\frac{y_k+y_l}2\\|\\ge\\delta$; $\\|y_k-y_l\\|^2\\le2\\delta_k^2+2\\delta_l^2-4\\delta^2\\to0$.",
+          "s": [
+            "Since $M$ is [[convex ;; complete ;; nonempty ;; closed ## Orta noktanın $M$'de olması konveksliktir; bu yüzden $x$'e uzaklığı en az $\\delta$.]], $\\frac{y_k+y_l}2\\in M$, // so $\\big\\|x-\\frac{y_k+y_l}2\\big\\|\\ge\\delta$.",
+            "Hence $$\\|y_k-y_l\\|^2\\le2\\delta_k^2+2\\delta_l^2-4\\delta^2\\longrightarrow0\\qquad(k,l\\to\\infty),$$ // so $(y_k)$ is [[Cauchy ;; constant ;; orthogonal ;; monotone]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$M$ tam $\\Rightarrow y_k\\to y\\in M$; normun sürekliliği: $\\|x-y\\|=\\lim_k\\|x-y_k\\|=\\delta$.",
+          "s": [
+            "Since $M$ is [[complete ;; convex ;; nonempty ;; bounded ## Limitin $M$'de olması tamlıktan; $X$'in tam olması gerekmiyor.]], $y_k\\to y$ for some $y\\in M$, // and by continuity of the norm $\\|x-y\\|=\\lim_k\\|x-y_k\\|=\\delta$."
+          ]
+        },
+        {
+          "label": "Uniqueness.",
+          "sk": "Teklik: aynı özdeşlik $y,y'$ için: $\\|y-y'\\|^2\\le4\\delta^2-4\\delta^2=0$.",
+          "s": [
+            "If $y,y'\\in M$ and $\\|x-y\\|=\\|x-y'\\|=\\delta$, the same identity gives // $$\\|y-y'\\|^2=2\\delta^2+2\\delta^2-4\\Big\\|x-\\frac{y+y'}2\\Big\\|^2\\le4\\delta^2-4\\delta^2=0,$$ so $y=y'$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.9",
+      "rank": 4,
+      "stars": 3,
+      "title": "Projeksiyon teoremi: $X=Y\\oplus Y^\\perp$, dik izdüşüm",
+      "why": "Bölümün ana teoremi; Riesz Teoremi (S1.1) ve S0.11 buna dayanır. Hilbert uzayında “kapalı alt uzay” ile “tam alt uzay” aynı şey. $Y$ tam değilse sonuç yanlış olabilir.",
+      "src": "Kreyszig Teorem 3.3-4 ve dik izdüşüm · Problem #109(a) · Sıradaki ders",
+      "q": "Let $X$ be an inner product space and $Y$ a subspace of $X$.\n(a) Show that $Y^\\perp=\\{z\\in X:\\ z\\perp Y\\}$ is a closed subspace of $X$.\n(b) If $Y$ is complete (for example, a closed subspace of a Hilbert space), show that $X=Y\\oplus Y^\\perp$, i.e. every $x\\in X$ can be written uniquely as $x=y+z$ with $y\\in Y$, $z\\in Y^\\perp$.\n(c) In the situation of (b) define $P:X\\to Y$ by $Px=y$. Show that $P$ is linear and bounded, $P^2=P$, and $\\|P\\|=1$ if $Y\\ne\\{0\\}$.",
+      "sk": "(a) Alt uzay: iç çarpım birinci bileşende lineer; kapalı: iç çarpımın sürekliliği (S0.3); aynı ispat her $M$ kümesi için $M^\\perp$'nin kapalı alt uzay olduğunu gösterir. (b) S0.7 her $x$ için $x-y\\perp Y$ olan bir $y\\in Y$ verir; $z=x-y$ dersek $x=y+z$. Teklik için $Y\\cap Y^\\perp=\\{0\\}$ yeter: hem $Y$'de hem $Y^\\perp$'de olan vektör kendine diktir. (c) Lineerlik teklikten; anahtar Pisagor: $\\|x\\|^2=\\|Px\\|^2+\\|z\\|^2\\ge\\|Px\\|^2$; $y\\in Y$ için $Py=y$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$z_1,z_2\\perp Y\\Rightarrow\\alpha z_1+\\beta z_2\\perp Y$; $z_n\\to z$: $\\langle z,y\\rangle=\\lim_n\\langle z_n,y\\rangle=0$ (iç çarpımın sürekliliği).",
+          "s": [
+            "If $z_1,z_2\\perp Y$, then $\\langle\\alpha z_1+\\beta z_2,y\\rangle=\\alpha\\langle z_1,y\\rangle+\\beta\\langle z_2,y\\rangle=0$ for all $y\\in Y$, // so $Y^\\perp$ is a subspace.",
+            "If $z_n\\in Y^\\perp$ and $z_n\\to z$, then by [[continuity of the inner product ;; completeness of $Y$ ;; the projection theorem ;; the parallelogram law ## Limit iç çarpımın içine sürekliliği sayesinde girer (S0.3(a)). $Y$'nin tamlığı (a)'da gerekmez.]] $\\langle z,y\\rangle=\\lim_n\\langle z_n,y\\rangle=0$ for every $y\\in Y$, // so $z\\in Y^\\perp$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Diklik lemması (S0.7): $y\\in Y$, $z:=x-y\\in Y^\\perp$. Teklik: $v=y-y_1=z_1-z\\in Y\\cap Y^\\perp\\Rightarrow\\langle v,v\\rangle=0$.",
+          "s": [
+            "Given $x\\in X$, by the [[orthogonality lemma ;; Riesz representation theorem ;; Hahn–Banach theorem ;; Bessel inequality ## S0.7: tam alt uzayda en yakın nokta $y$ ve $x-y\\perp Y$.]] (nearest point in the complete subspace $Y$) there is $y\\in Y$ with $z:=x-y\\in Y^\\perp$; // thus $x=y+z$.",
+            "If also $x=y_1+z_1$ with $y_1\\in Y$, $z_1\\in Y^\\perp$, // then $v:=y-y_1=z_1-z\\in$ [[$Y\\cap Y^\\perp$ ;; $Y+Y^\\perp$ ;; $Y^{\\perp\\perp}\\setminus Y$ ;; $X\\setminus Y$ ## $y-y_1\\in Y$ ve $z_1-z\\in Y^\\perp$; ikisi aynı vektör.]], so $\\langle v,v\\rangle=0$ and $v=0$.",
+            "Hence the representation is unique."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "Lineer: teklikten $P(\\alpha x+\\beta x')=\\alpha Px+\\beta Px'$. Pisagor: $\\|x\\|^2=\\|Px\\|^2+\\|z\\|^2\\Rightarrow\\|P\\|\\le1$. $Py=y$ ($y\\in Y$) $\\Rightarrow P^2=P$, $\\|P\\|=1$.",
+          "s": [
+            "If $x=y+z$ and $x'=y'+z'$, then $\\alpha x+\\beta x'=(\\alpha y+\\beta y')+(\\alpha z+\\beta z')$ with $\\alpha y+\\beta y'\\in Y$ and $\\alpha z+\\beta z'\\in Y^\\perp$; // by [[uniqueness ;; Pythagoras ;; continuity ;; completeness of $Y$ ## Ayrışım tek olduğu için $\\alpha x+\\beta x'$'nün $Y$-bileşeni $\\alpha y+\\beta y'$ olmak zorunda.]] $P(\\alpha x+\\beta x')=\\alpha Px+\\beta Px'$.",
+            "By Pythagoras $\\|x\\|^2=\\|Px\\|^2+\\|z\\|^2\\ge\\|Px\\|^2$, // so [[$\\|P\\|\\le1$ ;; $\\|P\\|\\ge1$ ;; $\\|P\\|=0$ ;; $\\|P\\|\\le\\|z\\|$]].",
+            "For $y\\in Y$ the decomposition $y=y+0$ gives $Py=y$; // hence $P^2x=P(Px)=Px$, and if $0\\ne y\\in Y$ then $\\|Py\\|=\\|y\\|$, so $\\|P\\|=1$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.10",
+      "rank": 5,
+      "stars": 3,
+      "title": "$M^\\perp=(\\overline{\\operatorname{span}M})^\\perp$",
+      "why": "Geçen yıl vizede soruldu (S4); bu yıl iç çarpım vizeye girmediği için final adayı. Genel ilke: küme büyüdükçe dik tümleyeni küçülür ($A\\subseteq B\\Rightarrow B^\\perp\\subseteq A^\\perp$).",
+      "src": "Kreyszig 3.3 (problemler) · Geçen yıl soruldu (vize S4)",
+      "q": "Show that if $M$ is a nonempty subset of an inner product space $X$, then $M^\\perp=(\\overline{\\operatorname{span}M})^\\perp$.",
+      "sk": "$M\\subseteq\\overline{\\operatorname{span}M}$ olduğundan bir yön ($\\supseteq$) bedava: küme büyüdükçe dik tümleyeni küçülür. Diğer yön iki adımda: (1) $M$'nin her elemanına dik olan vektör, onların her **sonlu** lineer kombinasyonuna da diktir (iç çarpım birinci bileşende lineer); (2) $\\operatorname{span}M$'nin her elemanına dik olan vektör, onların limitlerine de diktir (iç çarpımın sürekliliği, S0.3). Sonuç: $M$ yerine $\\overline{\\operatorname{span}M}$ ile çalışmak dik tümleyeni değiştirmez.",
+      "parts": [
+        {
+          "label": "($\\supseteq$)",
+          "sk": "$\\supseteq$: $M\\subseteq\\overline{\\operatorname{span}M}$; büyük kümeye dik olan küçüğe de dik.",
+          "s": [
+            "Since [[$M\\subseteq\\overline{\\operatorname{span}M}$ ;; $\\overline{\\operatorname{span}M}\\subseteq M$ ;; $M=\\operatorname{span}M$ ;; $M$ is closed ## Küme büyüdükçe dik tümleyeni küçülür: $A\\subseteq B\\Rightarrow B^\\perp\\subseteq A^\\perp$.]], // every vector orthogonal to $\\overline{\\operatorname{span}M}$ is orthogonal to $M$."
+          ]
+        },
+        {
+          "label": "($\\subseteq$)",
+          "sk": "$\\subseteq$: $x\\in M^\\perp$; $v=\\sum_i\\alpha_im_i$: $\\langle v,x\\rangle=\\sum_i\\alpha_i\\langle m_i,x\\rangle=0$, yani $x\\perp\\operatorname{span}M$.",
+          "s": [
+            "Let $x\\in M^\\perp$.",
+            "For $v=\\sum_{i=1}^n\\alpha_im_i\\in\\operatorname{span}M$ we have $\\langle v,x\\rangle=$ [[$\\sum_i\\alpha_i\\langle m_i,x\\rangle$ ;; $\\sum_i\\overline{\\alpha_i}\\langle m_i,x\\rangle$ ;; $\\sum_i\\alpha_i\\langle x,m_i\\rangle$ ;; $\\sum_i|\\alpha_i|\\langle m_i,x\\rangle$ ## İç çarpım birinci bileşende lineer: katsayılar eşleniksiz çıkar.]] $=0$, // so $x\\perp\\operatorname{span}M$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Kapanış: $v_n\\in\\operatorname{span}M$, $v_n\\to v$; süreklilik: $\\langle v,x\\rangle=\\lim_n\\langle v_n,x\\rangle=0$.",
+          "s": [
+            "Now let $v\\in\\overline{\\operatorname{span}M}$ and choose $v_n\\in\\operatorname{span}M$ with $v_n\\to v$.",
+            "By [[continuity of the inner product ;; linearity of the inner product ;; completeness of $X$ ;; the projection theorem ## $\\operatorname{span}M$'den kapanışına geçerken limit iç çarpımın içine girer: süreklilik (S0.3). $X$'in tam olması gerekmiyor.]], $\\langle v,x\\rangle=\\lim_n\\langle v_n,x\\rangle=0$.",
+            "Hence $x\\perp\\overline{\\operatorname{span}M}$, // i.e. $x\\in(\\overline{\\operatorname{span}M})^\\perp$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Sonuç: $M^\\perp=(\\overline{\\operatorname{span}M})^\\perp$; özel olarak $M^\\perp=(\\operatorname{span}M)^\\perp$.",
+          "s": [
+            "Therefore $M^\\perp=(\\overline{\\operatorname{span}M})^\\perp$; // in particular also $M^\\perp=(\\operatorname{span}M)^\\perp$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1.1",
+      "rank": 6,
+      "stars": 3,
+      "title": "Riesz Temsil Teoremi",
+      "why": "Kilit numara: $v=f(x)z_0-f(z_0)x\\in N(f)$. Adjoint'in varlığı (S1.3) bu teoreme dayanır.",
+      "src": "Kreyszig Teorem 3.8-1",
+      "q": "Let $H$ be a Hilbert space. Show that for every bounded linear functional $f$ on $H$ there is a unique $z\\in H$ such that $f(x)=\\langle x,z\\rangle$ for all $x\\in H$, and that $\\|z\\|=\\|f\\|$.",
+      "sk": "$f=0$ ise $z=0$. $f\\ne0$: $N(f)$ kapalı ($f$ sürekli) ve $\\ne H$; projeksiyon teoremi $\\Rightarrow0\\ne z_0\\in N(f)^\\perp$. Kilit numara: $v=f(x)z_0-f(z_0)x\\in N(f)$, $v\\perp z_0$ $\\Rightarrow z=\\overline{f(z_0)/\\|z_0\\|^2}\\,z_0$ (iç çarpım ikinci bileşende eşlenik-lineer: katsayı eşleniğiyle girer). Teklik: fark her vektöre dik. Norm: bir yönde Cauchy–Schwarz, diğer yönde $x=z$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$f=0$ ise $z=0$. $f\\ne0$: $N(f)$ kapalı ve $\\ne H$; projeksiyon teoremi $\\Rightarrow0\\ne z_0\\in N(f)^\\perp$.",
+          "s": [
+            "If $f=0$, take $z=0$.",
+            "Let $f\\ne0$. Since $f$ is [[continuous ;; linear ;; injective ;; onto ## $N(f)=f^{-1}(\\{0\\})$ kapalı, çünkü $f$ sürekli (sınırlı). $f\\ne0$ ise $N(f)\\ne H$.]], // $N=N(f)$ is a closed subspace, and $N\\ne H$.",
+            "By the [[projection theorem ;; Hahn–Banach theorem ;; Riesz lemma ;; open mapping theorem]] $H=N\\oplus N^\\perp$, // so there is $z_0\\in N^\\perp$ with $z_0\\ne0$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Kilit numara: $v=f(x)z_0-f(z_0)x\\in N(f)$, $v\\perp z_0$ $\\Rightarrow z=\\overline{f(z_0)/\\|z_0\\|^2}\\,z_0$ (eşlenik!).",
+          "s": [
+            "For $x\\in H$ put $v=$ [[$f(x)z_0-f(z_0)x$ ;; $f(z_0)z_0-f(x)x$ ;; $f(x)x-f(z_0)z_0$ ;; $x-f(x)z_0$ ## $f(v)=f(x)f(z_0)-f(z_0)f(x)=0$ olsun diye: $v\\in N(f)$.]].",
+            "Then $f(v)=0$, so $v\\in N$ // and hence [[$\\langle v,z_0\\rangle=0$ ;; $\\langle v,x\\rangle=0$ ;; $f(z_0)=0$ ;; $v=0$]]: $$f(x)\\langle z_0,z_0\\rangle-f(z_0)\\langle x,z_0\\rangle=0.$$",
+            "Therefore $f(x)=\\dfrac{f(z_0)}{\\|z_0\\|^2}\\langle x,z_0\\rangle=\\langle x,z\\rangle$ with $z=$ [[$\\overline{\\dfrac{f(z_0)}{\\|z_0\\|^2}}\\,z_0$ ;; $\\dfrac{f(z_0)}{\\|z_0\\|^2}\\,z_0$ ;; $\\overline{f(z_0)}\\,z_0$ ;; $\\overline{\\dfrac{f(z_0)}{\\|z_0\\|}}\\,z_0$ ## İç çarpım ikinci bileşende eşlenik-lineer: katsayı $z$'nin içine eşleniğiyle girer.]]."
+          ]
+        },
+        {
+          "label": "Uniqueness:",
+          "sk": "Teklik: $\\langle x,z_1-z_2\\rangle=0$ her $x$ için; $x=z_1-z_2$ al.",
+          "s": [
+            "if $\\langle x,z_1\\rangle=\\langle x,z_2\\rangle$ for all $x$, then $\\langle x,z_1-z_2\\rangle=0$ for all $x$; // taking [[$x=z_1-z_2$ ;; $x=z_1$ ;; $x=0$ ;; $x=z_1+z_2$]] gives $z_1=z_2$."
+          ]
+        },
+        {
+          "label": "Norm:",
+          "sk": "Norm: Cauchy–Schwarz ile $\\|f\\|\\le\\|z\\|$; $x=z$ ile $\\|z\\|\\le\\|f\\|$.",
+          "s": [
+            "$|f(x)|=|\\langle x,z\\rangle|\\le\\|x\\|\\|z\\|$, // so [[$\\|f\\|\\le\\|z\\|$ ;; $\\|f\\|\\ge\\|z\\|$ ;; $\\|f\\|=\\|z\\|$]].",
+            "Also $\\|z\\|^2=\\langle z,z\\rangle=$ [[$f(z)$ ;; $f(z)^2$ ;; $\\|f\\|^2$ ;; $f(z_0)$]] $\\le\\|f\\|\\|z\\|$, // so $\\|z\\|\\le\\|f\\|$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1.2",
+      "rank": 7,
+      "stars": 3,
+      "title": "Adjoint eşlenik-lineer: $(\\alpha T)^*=\\overline{\\alpha}T^*$, $(S+T)^*=S^*+T^*$",
+      "why": "Geçen yıl finalde soruldu (S1). Operatör eşitliği kalıbı: aday operatör tanımı sağlar + teklik.",
+      "src": "Kreyszig Teorem 3.9-4 (b), (c) · Geçen yıl soruldu (final S1)",
+      "q": "Let $H$ be a Hilbert space. Show that the Hilbert adjoint is a conjugate-linear operation on the space of bounded linear operators $H\\to H$, that is, $(\\alpha T)^*=\\overline{\\alpha}\\,T^*$ and $(S+T)^*=S^*+T^*$.",
+      "sk": "$T^*$, her $x,y$ için $\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$ özdeşliğini sağlayan **tek** operatör; teklik için $x=Ay-By$ seç. Aday ($\\overline{\\alpha}T^*$, $S^*+T^*$) özdeşliği sağlar $\\Rightarrow$ teklikten eşitlik. $\\alpha$ ikinci bileşene geçerken eşleniklenir: $\\alpha\\langle x,w\\rangle=\\langle x,\\overline{\\alpha}w\\rangle$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Teklik: her $x$ için $\\langle x,Ay\\rangle=\\langle x,By\\rangle$ ise $x=Ay-By$ seç.",
+          "s": [
+            "Recall that $T^*$ is the [[unique ;; bounded ;; self-adjoint ## Strateji teklikten eşitlik çıkarmak; önemli olan $T^*$'ın bu özdeşliği sağlayan tek operatör olması.]] operator with $\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$ for all $x,y$; // uniqueness holds because $\\langle x,Ay\\rangle=\\langle x,By\\rangle$ for all $x$ implies (take $x=$ [[$Ay-By$ ;; $Ay+By$ ;; $y$ ;; $Ax-Bx$ ## $\\langle x,Ay-By\\rangle=0$ her $x$ için; $x=Ay-By$ seçilince $\\|Ay-By\\|^2=0$.]]) $Ay=By$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\alpha$ ikinci bileşene geçerken eşleniklenir: $\\alpha\\langle x,w\\rangle=\\langle x,\\overline{\\alpha}w\\rangle$; teklikten $(\\alpha T)^*=\\overline{\\alpha}T^*$.",
+          "s": [
+            "For all $x,y\\in H$: $$\\langle(\\alpha T)x,y\\rangle=\\alpha\\langle Tx,y\\rangle=\\alpha\\langle x,T^*y\\rangle=\\langle x,\\overline{\\alpha}\\,T^*y\\rangle.$$",
+            "Hence $\\langle x,(\\alpha T)^*y\\rangle=\\langle x,\\overline{\\alpha}T^*y\\rangle$ for all $x$, // so $(\\alpha T)^*y=\\overline{\\alpha}T^*y$ for all $y$, i.e. $(\\alpha T)^*=$ [[$\\overline{\\alpha}T^*$ ;; $\\alpha T^*$ ;; $|\\alpha|T^*$ ;; $\\overline{\\alpha}\\,T$ ## İç çarpım ikinci bileşende eşlenik-lineer: $\\alpha$ sağa geçerken $\\overline{\\alpha}$ olur. Banach adjoint'te eşlenik yok: $(\\alpha T)'=\\alpha T'$.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Toplam: $\\langle(S+T)x,y\\rangle=\\langle x,(S^*+T^*)y\\rangle\\Rightarrow(S+T)^*=S^*+T^*$.",
+          "s": [
+            "Similarly, $$\\langle(S+T)x,y\\rangle=\\langle Sx,y\\rangle+\\langle Tx,y\\rangle=\\langle x,S^*y\\rangle+\\langle x,T^*y\\rangle=\\langle x,(S^*+T^*)y\\rangle,$$ // so $(S+T)^*=S^*+T^*$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1.3",
+      "rank": 8,
+      "stars": 3,
+      "title": "$T^*$ var, tek ve $\\|T^*\\|=\\|T\\|$",
+      "why": "Riesz Teoremi'nin en tipik uygulaması: $T^*y$'yi aslında Riesz üretiyor.",
+      "src": "Kreyszig Teorem 3.9-2",
+      "q": "Let $H_1,H_2$ be Hilbert spaces and $T:H_1\\to H_2$ a bounded linear operator. Show that there is a unique operator $T^*:H_2\\to H_1$ such that $\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle$ for all $x\\in H_1$, $y\\in H_2$, and that $T^*$ is a bounded linear operator with $\\|T^*\\|=\\|T\\|$.",
+      "sk": "$y$ sabit: $f_y(x)=\\langle Tx,y\\rangle$ sınırlı doğrusal fonksiyonel; Riesz'in verdiği $z_y$'ye $T^*y$ de. Teklik: $\\langle x,Sy-T^*y\\rangle=0$. Doğrusallık teklikten (eşlenik iki kez alınır). Norm: $\\|T^*y\\|^2=\\langle TT^*y,y\\rangle\\Rightarrow\\|T^*\\|\\le\\|T\\|$; $\\|Tx\\|^2=\\langle x,T^*Tx\\rangle\\Rightarrow\\|T\\|\\le\\|T^*\\|$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$y$ sabit: $f_y(x)=\\langle Tx,y\\rangle$ sınırlı doğrusal fonksiyonel; Riesz'in verdiği $z_y$'ye $T^*y$ de.",
+          "s": [
+            "Fix $y\\in H_2$ and define $f_y(x)=$ [[$\\langle Tx,y\\rangle$ ;; $\\langle y,Tx\\rangle$ ;; $\\langle Tx,Tx\\rangle$ ;; $\\langle x,y\\rangle$ ## $y$ sabitken $x\\mapsto\\langle Tx,y\\rangle$ doğrusal; $\\langle y,Tx\\rangle$ ise $x$'te eşlenik-doğrusal olurdu.]] for $x\\in H_1$.",
+            "Then $f_y$ is linear and $|f_y(x)|\\le$ [[$\\|T\\|\\|x\\|\\|y\\|$ ;; $\\|T\\|\\|x\\|$ ;; $\\|x\\|\\|y\\|$ ;; $\\|T\\|+\\|x\\|\\|y\\|$]], // so $f_y\\in H_1'$.",
+            "By the [[Riesz representation theorem ;; Hahn–Banach theorem ;; projection theorem ;; uniform boundedness principle]] there is a unique $z_y\\in H_1$ with $\\langle Tx,y\\rangle=\\langle x,z_y\\rangle$ for all $x$. Define $T^*y:=z_y$."
+          ]
+        },
+        {
+          "label": "Uniqueness:",
+          "sk": "Teklik: $\\langle x,Sy-T^*y\\rangle=0$ her $x$ için.",
+          "s": [
+            "if $S$ also satisfies $\\langle Tx,y\\rangle=\\langle x,Sy\\rangle$, then $\\langle x,Sy-T^*y\\rangle=0$ for all $x$, // so $Sy=T^*y$."
+          ]
+        },
+        {
+          "label": "Linearity:",
+          "sk": "Doğrusallık: eşlenik iki kez alınır; teklikten $T^*(\\alpha y_1+\\beta y_2)=\\alpha T^*y_1+\\beta T^*y_2$.",
+          "s": [
+            "for all $x$, $$\\langle x,T^*(\\alpha y_1+\\beta y_2)\\rangle=\\langle Tx,\\alpha y_1+\\beta y_2\\rangle=\\overline{\\alpha}\\langle x,T^*y_1\\rangle+\\overline{\\beta}\\langle x,T^*y_2\\rangle=\\langle x,\\alpha T^*y_1+\\beta T^*y_2\\rangle,$$ // hence $T^*(\\alpha y_1+\\beta y_2)=$ [[$\\alpha T^*y_1+\\beta T^*y_2$ ;; $\\overline{\\alpha}T^*y_1+\\overline{\\beta}T^*y_2$ ;; $\\alpha T^*y_1+\\beta y_2$ ## Eşlenik iki kez alınır: $\\langle Tx,\\cdot\\rangle$'den çıkarken ve $\\langle x,\\cdot\\rangle$'e girerken. $T^*$ doğrusaldır.]]."
+          ]
+        },
+        {
+          "label": "Norm:",
+          "sk": "Norm: $\\|T^*y\\|^2=\\langle TT^*y,y\\rangle\\le\\|T\\|\\|T^*y\\|\\|y\\|$; tersine $\\|Tx\\|^2=\\langle x,T^*Tx\\rangle\\le\\|x\\|\\|T^*\\|\\|Tx\\|$.",
+          "s": [
+            "$\\|T^*y\\|^2=\\langle T^*y,T^*y\\rangle=$ [[$\\langle TT^*y,y\\rangle$ ;; $\\langle T^*Ty,y\\rangle$ ;; $\\langle T^*y,Ty\\rangle$ ;; $\\langle TT^*y,T^*y\\rangle$ ## Tanımı $x=T^*y$ ile kullan: $\\langle T(T^*y),y\\rangle=\\langle T^*y,T^*y\\rangle$.]] $\\le\\|T\\|\\|T^*y\\|\\|y\\|$, // so $\\|T^*y\\|\\le\\|T\\|\\|y\\|$ (trivial if $T^*y=0$); thus $\\|T^*\\|\\le\\|T\\|$.",
+            "Conversely, $\\|Tx\\|^2=\\langle Tx,Tx\\rangle=\\langle x,T^*Tx\\rangle\\le\\|x\\|\\|T^*\\|\\|Tx\\|$, // so $\\|Tx\\|\\le\\|T^*\\|\\|x\\|$ and [[$\\|T\\|\\le\\|T^*\\|$ ;; $\\|T^*\\|\\le\\|T\\|$ ;; $\\|T\\|=\\|T^*\\|^2$]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1.4",
+      "rank": 9,
+      "stars": 3,
+      "title": "$(T^*)^*=T$, $(ST)^*=T^*S^*$, $\\|T^*T\\|=\\|T\\|^2$, $N(T^*)=R(T)^\\perp$",
+      "why": "(c) bu grubun en önemli parçası; (a), (b), (e) yine “tanımı yaz, teklikten bitir” soruları.",
+      "src": "Kreyszig Teorem 3.9-4 (d)–(g) · Problem #133",
+      "q": "Let $H$ be a Hilbert space and $S,T:H\\to H$ bounded linear operators. Show that\n(a) $(T^*)^*=T$,\n(b) $(ST)^*=T^*S^*$,\n(c) $\\|T^*T\\|=\\|TT^*\\|=\\|T\\|^2$,\n(d) $T^*T=0$ if and only if $T=0$,\n(e) $N(T^*)=R(T)^\\perp$.",
+      "sk": "(a) Eşlenik simetri: $\\langle T^*y,x\\rangle=\\overline{\\langle x,T^*y\\rangle}=\\langle y,Tx\\rangle$, yani $T^*$'ın adjoint'i $T$. (b) $\\langle STx,y\\rangle=\\langle x,T^*S^*y\\rangle$. (c) Kolay yön $\\|T^*\\|\\|T\\|=\\|T\\|^2$; zor yön $\\|Tx\\|^2=\\langle T^*Tx,x\\rangle\\le\\|T^*T\\|\\|x\\|^2$; $TT^*$ için aynı eşitsizliği $A=T^*$'a uygula. (d) (c)'den. (e) $T^*y=0\\iff\\langle Tx,y\\rangle=0$ her $x$ için.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "Eşlenik simetri: $\\langle T^*y,x\\rangle=\\overline{\\langle x,T^*y\\rangle}=\\langle y,Tx\\rangle$, yani $T^*$'ın adjoint'i $T$.",
+          "s": [
+            "For all $x,y$: $\\langle T^*y,x\\rangle=$ [[$\\overline{\\langle x,T^*y\\rangle}$ ;; $\\langle x,T^*y\\rangle$ ;; $\\langle Tx,y\\rangle$ ;; $\\langle y,T^*x\\rangle$ ## Eşlenik simetri: $\\langle u,v\\rangle=\\overline{\\langle v,u\\rangle}$.]] $=\\overline{\\langle Tx,y\\rangle}=\\langle y,Tx\\rangle$.",
+            "By definition of the adjoint of [[$T^*$ ;; $T$ ;; $S$ ;; $T^*T$]], // $\\langle T^*y,x\\rangle=\\langle y,(T^*)^*x\\rangle$.",
+            "Hence $\\langle y,(T^*)^*x-Tx\\rangle=0$ for all $y$, // so $(T^*)^*=T$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$\\langle STx,y\\rangle=\\langle Tx,S^*y\\rangle=\\langle x,T^*S^*y\\rangle$.",
+          "s": [
+            "$\\langle STx,y\\rangle=\\langle Tx,S^*y\\rangle=\\langle x,T^*S^*y\\rangle$ for all $x,y$, // so $(ST)^*=$ [[$T^*S^*$ ;; $S^*T^*$ ;; $S^*T$ ;; $ST^*$ ## Önce $S$, sonra $T$ karşı tarafa geçer; sıra ters döner.]]."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "Kolay yön $\\|T^*T\\|\\le\\|T^*\\|\\|T\\|=\\|T\\|^2$; zor yön $\\|Tx\\|^2=\\langle T^*Tx,x\\rangle\\le\\|T^*T\\|\\|x\\|^2$; $TT^*$ için eşitsizliği $A=T^*$'a uygula.",
+          "s": [
+            "$\\|T^*T\\|\\le$ [[$\\|T^*\\|\\|T\\|$ ;; $\\|T^*\\|+\\|T\\|$ ;; $\\|T\\|$]] $=\\|T\\|^2$.",
+            "Conversely, $$\\|Tx\\|^2=\\langle Tx,Tx\\rangle=\\langle T^*Tx,x\\rangle\\le\\|T^*Tx\\|\\|x\\|\\le\\|T^*T\\|\\|x\\|^2,$$ // so $\\|T\\|^2\\le\\|T^*T\\|$.",
+            "Applying the inequality $\\|A\\|^2\\le\\|A^*A\\|$ to [[$A=T^*$ ;; $A=T$ ;; $A=T^*T$ ;; $A=TT^*$ ## $A=T^*$ için $A^*A=(T^*)^*T^*=TT^*$; (a) burada kullanılıyor.]] and using (a): // $$\\|T\\|^2=\\|T^*\\|^2\\le\\|TT^*\\|\\le\\|T\\|\\|T^*\\|=\\|T\\|^2.$$"
+          ]
+        },
+        {
+          "label": "(d)",
+          "sk": "(c)'den: $\\|T\\|^2=\\|T^*T\\|=0$.",
+          "s": [
+            "If $T^*T=0$, then $\\|T\\|^2=$ [[$\\|T^*T\\|$ ;; $\\|T^*\\|$ ;; $\\|T\\|\\,\\|T^*T\\|$]] $=0$, // so $T=0$; the converse is clear."
+          ]
+        },
+        {
+          "label": "(e)",
+          "sk": "$y\\in N(T^*)\\iff\\langle x,T^*y\\rangle=0\\ \\forall x\\iff\\langle Tx,y\\rangle=0\\ \\forall x\\iff y\\perp R(T)$.",
+          "s": [
+            "$y\\in N(T^*)\\iff\\langle x,T^*y\\rangle=0\\ \\forall x\\iff$ [[$\\langle Tx,y\\rangle=0$ ;; $\\langle x,Ty\\rangle=0$ ;; $\\langle T^*x,y\\rangle=0$ ;; $\\langle Tx,x\\rangle=0$]] $\\forall x\\iff y\\perp R(T)$.",
+            "(For the first “$\\Leftarrow$” take [[$x=T^*y$ ;; $x=y$ ;; $x=Ty$ ;; $x=0$ ## Her $x$ için $\\langle x,T^*y\\rangle=0$ ise $x=T^*y$ seçince $\\|T^*y\\|^2=0$.]].)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4.1",
+      "rank": 10,
+      "stars": 3,
+      "title": "Kapalı operatörün çekirdeği kapalıdır",
+      "why": "Geçen yıl finalde soruldu (S2). Dikkat: $A$ sürekli olmak zorunda değil; “sürekli fonksiyonun ters görüntüsü” argümanı kullanılamaz.",
+      "src": "Kreyszig 4.13 tipi alıştırma · Geçen yıl soruldu (final S2)",
+      "q": "Suppose $X,Y$ are normed spaces and $A:D(A)\\subseteq X\\to Y$ is a closed linear operator. Show that $N(A)$ is a closed subspace of $X$.",
+      "sk": "Alt uzay: $A$ doğrusal. $x_n\\in N(A)$, $x_n\\to x$: $Ax_n=0$ sabit dizisi zaten $0$'a yakınsıyor; kapalılık $x\\in D(A)$ ve $Ax=0$ verir. Dikkat: $A$ sınırsız olabilir, “ters görüntü kapalı” argümanı yalnız sınırlı operatör için. Alternatif: $N(A)\\times\\{0\\}=G(A)\\cap(X\\times\\{0\\})$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Alt uzay: $A$ doğrusal.",
+          "s": [
+            "$N(A)$ is a subspace since $A$ is [[linear ;; closed ;; bounded ;; injective]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$x_n\\in N(A)$, $x_n\\to x$: $Ax_n=0\\to0$ (sabit dizi).",
+          "s": [
+            "Let $x_n\\in N(A)$ with $x_n\\to x$ in $X$.",
+            "Then $Ax_n=0$ for all $n$, // so [[$Ax_n\\to0$ ;; $Ax_n\\to Ax$ ;; $x=0$ ;; $Ax=0$ ## $Ax_n\\to Ax$ diyemeyiz: $A$ sürekli olmak zorunda değil, $x\\in D(A)$ bile henüz bilinmiyor.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Kapalılık: $x_n\\to x$ ve $Ax_n\\to0\\Rightarrow x\\in D(A)$, $Ax=0$.",
+          "s": [
+            "Since $A$ is [[closed ;; bounded ;; continuous ;; densely defined ## Kullanılan kapalılık tanımı: $x_n\\to x$ ve $Ax_n\\to y$ ise $x\\in D(A)$ ve $Ax=y$.]], // $x_n\\to x$ and $Ax_n\\to0$ imply $x\\in D(A)$ and $Ax=0$.",
+            "Hence $x\\in N(A)$, // so $N(A)$ is closed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4.2",
+      "rank": 11,
+      "stars": 3,
+      "title": "$T^{-1}$ kapalı, $T+S$ kapalı, Lemma 4.13-5",
+      "why": "Kapalı operatör kalıbı: $x_n\\to x$, $Tx_n\\to y$ olan bir dizi al; kapalılıktan $x\\in D(T)$ ve $Tx=y$.",
+      "src": "Problem #157 · Kreyszig Lemma 4.13-5",
+      "q": "Let $X,Y$ be normed spaces and $T:D(T)\\subseteq X\\to Y$ a linear operator.\n(a) If $T$ is closed and injective, show that $T^{-1}:R(T)\\to X$ is closed.\n(b) If $T$ is closed and $S\\in B(X,Y)$, show that $T+S:D(T)\\to Y$ is closed.\n(c) Suppose $T$ is bounded. Show: (i) if $D(T)$ is closed in $X$, then $T$ is closed; (ii) if $T$ is closed and $Y$ is complete, then $D(T)$ is closed in $X$.",
+      "sk": "(a) $T^{-1}$'in grafiği $T$'ninkinin bileşenleri yer değiştirmiş hâli: $x_n:=T^{-1}y_n$ için $x_n\\to x$, $Tx_n=y_n\\to y$; $T$ kapalı. (b) $S$ sınırlı: $Sx_n\\to Sx$, $Tx_n=(T+S)x_n-Sx_n\\to y-Sx$. (c)(i) $D(T)$ kapalı $\\Rightarrow x\\in D(T)$; sınırlı $\\Rightarrow Tx_n\\to Tx$, limit tek. (ii) $x\\in\\overline{D(T)}$: $(Tx_n)$ Cauchy, $Y$ tam $\\Rightarrow$ yakınsar; $T$ kapalı $\\Rightarrow x\\in D(T)$. Not: $Y$ tamken sınırlı $T$ için “$T$ kapalı $\\iff D(T)$ kapalı”.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$x_n:=T^{-1}y_n$: $x_n\\to x$, $Tx_n=y_n\\to y$; $T$ kapalı $\\Rightarrow x\\in D(T)$, $Tx=y$.",
+          "s": [
+            "Let $y_n\\in R(T)$, $y_n\\to y$ and $T^{-1}y_n\\to x$.",
+            "Put $x_n=T^{-1}y_n\\in D(T)$. // Then $x_n\\to x$ and $Tx_n=y_n\\to y$.",
+            "Since $T$ is closed, [[$x\\in D(T)$ and $Tx=y$ ;; $y\\in D(T)$ and $Ty=x$ ;; $x\\in R(T)$ and $Tx=y$ ;; $x=y$]].",
+            "Thus $y\\in R(T)=D(T^{-1})$ and $T^{-1}y=x$, // so [[$T^{-1}$ ;; $T$ ;; $R(T)$ ;; $D(T)$]] is closed."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$S$ sınırlı: $Sx_n\\to Sx$; $Tx_n=(T+S)x_n-Sx_n\\to y-Sx$; $T$ kapalı.",
+          "s": [
+            "Let $x_n\\in D(T)$, $x_n\\to x$ and $(T+S)x_n\\to y$.",
+            "Since $S$ is [[bounded ;; closed ;; injective ;; linear ## $S$ sınırlı (sürekli) olduğu için $Sx_n\\to Sx$; kapalılık tek başına bunu vermez.]], $Sx_n\\to Sx$, // so $Tx_n=(T+S)x_n-Sx_n\\to$ [[$y-Sx$ ;; $y+Sx$ ;; $y$ ;; $Sx-y$]].",
+            "As $T$ is closed, $x\\in D(T)$ and $Tx=y-Sx$, // i.e. $(T+S)x=y$."
+          ]
+        },
+        {
+          "label": "(c)(i)",
+          "sk": "(i) $D(T)$ kapalı $\\Rightarrow x\\in D(T)$; $T$ sınırlı $\\Rightarrow Tx_n\\to Tx$; limit tek $\\Rightarrow Tx=y$.",
+          "s": [
+            "Let $x_n\\in D(T)$, $x_n\\to x$, $Tx_n\\to y$.",
+            "Since $D(T)$ is closed, $x\\in D(T)$; // since $T$ is bounded, $Tx_n\\to Tx$, and by [[uniqueness of limits ;; closedness of $T$ ;; completeness of $Y$ ;; the closed graph theorem]] $Tx=y$."
+          ]
+        },
+        {
+          "label": "(ii)",
+          "sk": "(ii) $x\\in\\overline{D(T)}$: $(Tx_n)$ Cauchy, $Y$ tam $\\Rightarrow Tx_n\\to y$; $T$ kapalı $\\Rightarrow x\\in D(T)$.",
+          "s": [
+            "Let $x\\in$ [[$\\overline{D(T)}$ ;; $D(T)$ ;; $X$ ;; $\\overline{R(T)}$ ## Kapalılığı göstermek için kapanıştaki bir noktanın $D(T)$'de olduğunu gösteriyoruz.]] and $x_n\\in D(T)$ with $x_n\\to x$.",
+            "Since $\\|Tx_n-Tx_m\\|\\le\\|T\\|\\|x_n-x_m\\|$, the sequence $(Tx_n)$ is Cauchy, // so $Tx_n\\to y$ for some $y\\in Y$ ([[$Y$ is complete ;; $X$ is complete ;; $T$ is closed ;; $D(T)$ is closed]]).",
+            "Since $T$ is closed, $x\\in D(T)$. // Hence $D(T)$ is closed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5.1",
+      "rank": 12,
+      "stars": 3,
+      "title": "Noktasal limit sınırlıdır",
+      "why": "Geçen yıl finalde soruldu (S5). UBP derste işlenirse buradan bir soru neredeyse kesin.",
+      "src": "Kreyszig Lemma 4.9-5 · Geçen yıl soruldu (final S5)",
+      "q": "Let $X$ be a Banach space and $Y$ a normed space. Suppose $(T_n)_n$ is a sequence in $B(X,Y)$ which converges pointwise to a linear operator $T:X\\to Y$. Show that $(T_n)_n$ is a bounded sequence in $B(X,Y)$ and that $T\\in B(X,Y)$.",
+      "sk": "Yakınsak dizi sınırlıdır: her $x$ için $\\sup_n\\|T_nx\\|<\\infty$; bu tam olarak UBP'nin hipotezi. $X$ Banach $\\Rightarrow$ UBP: $M=\\sup_n\\|T_n\\|<\\infty$. Normun sürekliliğiyle limite geç: $\\|Tx\\|=\\lim_n\\|T_nx\\|\\le M\\|x\\|$. Bonus: $\\|T\\|\\le\\liminf\\|T_n\\|$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Yakınsak dizi sınırlı: her $x$ için $\\sup_n\\|T_nx\\|<\\infty$ (UBP'nin hipotezi).",
+          "s": [
+            "For each $x\\in X$, $(T_nx)$ converges in $Y$, // hence is [[bounded ;; Cauchy in $B(X,Y)$ ;; convergent in norm ;; constant]]: $\\sup_n\\|T_nx\\|<\\infty$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$X$ Banach $\\Rightarrow$ UBP: $M:=\\sup_n\\|T_n\\|<\\infty$.",
+          "s": [
+            "Since [[$X$ is Banach ;; $Y$ is Banach ;; $T$ is linear ;; each $T_n$ is bounded ## UBP'nin hipotezi tanım uzayının tamlığı: $X$ Banach. $Y$'nin tam olması gerekmez.]], the [[Uniform Boundedness Principle ;; Open Mapping Theorem ;; Closed Graph Theorem ;; Hahn–Banach theorem]] gives $M:=\\sup_n\\|T_n\\|<\\infty$, // so $(T_n)$ is bounded in $B(X,Y)$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Normun sürekliliği: $\\|Tx\\|=\\lim_n\\|T_nx\\|\\le M\\|x\\|$, yani $\\|T\\|\\le M$.",
+          "s": [
+            "$T$ is linear by assumption, and by [[continuity of the norm ;; linearity of $T$ ;; completeness of $Y$ ;; the UBP]], // $$\\|Tx\\|=\\lim_n\\|T_nx\\|\\le M\\|x\\|\\qquad\\text{for all }x\\in X.$$",
+            "So $T\\in B(X,Y)$ with [[$\\|T\\|\\le M$ ;; $\\|T\\|=M$ ;; $\\|T\\|\\ge M$ ;; $\\|T\\|<M$]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5.2",
+      "rank": 13,
+      "stars": 3,
+      "title": "Zayıf yakınsak dizi sınırlıdır",
+      "why": "UBP bölümünün en önemli sorusu. İnce nokta: UBP'nin tanım uzayı $X'$ ve $X'$ her zaman Banach; hoca tam olarak bunu sorabilir.",
+      "src": "Kreyszig Lemma 4.8-3 · Problem #156",
+      "q": "Let $X$ be a normed space. A sequence $(x_n)$ converges weakly to $x$ ($x_n\\rightharpoonup x$) if $f(x_n)\\to f(x)$ for every $f\\in X'$.\n(a) Show that a weak limit is unique.\n(b) Show that a weakly convergent sequence is bounded.\n(c) Show that if $S\\subseteq X$ and $f(S)$ is bounded for every $f\\in X'$, then $S$ is bounded.",
+      "sk": "(a) S3.3(a)'dan: her $f$ için $f(x)=f(y)$ ise $x=y$. (b) $x_n$'leri $X''$'nün elemanı gibi düşün: $g_n=Cx_n$, $g_n(f)=f(x_n)$. Her $f$ için $(f(x_n))$ yakınsak $\\Rightarrow$ noktasal sınırlı. UBP'yi $X'$ üzerinde uygula: $X'$ her zaman Banach ($X$ olmasa bile). Son adım $\\|Cx_n\\|=\\|x_n\\|$ (S3.7(a)). (c) Aynı fikir; UBP diziler için olduğundan çelişkiyle $\\|x_n\\|\\to\\infty$ olan dizi seç.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "Her $f$ için $f(x-y)=0\\Rightarrow x=y$ (Sonuç 4.3-4).",
+          "s": [
+            "If $x_n\\rightharpoonup x$ and $x_n\\rightharpoonup y$, then $f(x)=f(y)$ for all $f\\in X'$, // so $f(x-y)=0$ for all $f$, and $x=y$ by [[Corollary 4.3-4 ;; the UBP ;; Theorem 4.3-2 ;; uniqueness of norm limits ## Sonuç 4.3-4 (S3.3(a)): her $f$ için $f(x_0)=0$ ise $x_0=0$.]]."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$g_n=Cx_n\\in X''$ noktasal sınırlı; UBP $X'$ üzerinde ($X'$ her zaman Banach); $\\|g_n\\|=\\|x_n\\|$.",
+          "s": [
+            "Let $g_n=$ [[$Cx_n$ ;; $f(x_n)$ ;; $x_n-x$ ;; $Cx$]] $\\in X''$, $g_n(f)=f(x_n)$.",
+            "For each $f\\in X'$ the sequence $(f(x_n))$ converges, // so $\\sup_n|g_n(f)|<\\infty$.",
+            "Since [[$X'$ ;; $X$ ;; $X''$ ;; $\\mathbb{K}$ ## UBP'nin tanım uzayı $X'$: $g_n\\in B(X',\\mathbb{K})$. $X$ Banach olmasa bile $X'$ her zaman Banach; sonuç her normlu uzayda doğru.]] is a Banach space (dual spaces are always complete), // the UBP applied to $g_n\\in B(X',\\mathbb{K})$ gives $\\sup_n\\|g_n\\|<\\infty$.",
+            "As $\\|g_n\\|=\\|Cx_n\\|=$ [[$\\|x_n\\|$ ;; $\\sup_n|f(x_n)|$ ;; $\\|x\\|$ ## Kanonik gömme izometri: $\\|Cx\\|=\\|x\\|$ (S3.7(a)).]], // the sequence $(\\|x_n\\|)$ is bounded."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "Çelişki: $x_n\\in S$, $\\|x_n\\|\\to\\infty$; $\\sup_n|(Cx_n)(f)|\\le\\sup_{x\\in S}|f(x)|<\\infty$; UBP $X'$ üzerinde.",
+          "s": [
+            "Suppose $S$ is unbounded and choose $x_n\\in S$ with [[$\\|x_n\\|\\to\\infty$ ;; $\\|x_n\\|\\le1$ ;; $x_n\\rightharpoonup x$ ;; $\\|x_n\\|\\to0$ ## UBP diziler için ifade edildiğinden, çelişki için normu sonsuza giden bir dizi seçiyoruz.]].",
+            "For each $f\\in X'$, $\\sup_n|(Cx_n)(f)|=\\sup_n|f(x_n)|\\le\\sup_{x\\in S}|f(x)|<\\infty$.",
+            "By the UBP on the Banach space [[$X'$ ;; $X$ ;; $X''$]], $\\sup_n\\|Cx_n\\|=\\sup_n\\|x_n\\|<\\infty$, // a contradiction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.3",
+      "rank": 14,
+      "stars": 2,
+      "title": "İç çarpımın sürekliliği; normu koruyan lineer dönüşüm",
+      "why": "Sessizce çok kullanılır: $Y^\\perp$'nin kapalı olması (S0.9), $M^\\perp=(\\overline{\\operatorname{span}M})^\\perp$ (S0.10) ve Parseval (S0.14) buna dayanır. (b): iç çarpım uzayları arasında normu koruyan ve iç çarpımı koruyan lineer dönüşümler aynıdır.",
+      "src": "Kreyszig Lemma 3.2-2 · Ders notu Önerme 5.1 ve Bölüm 4 · Derste işlendi (11 Kasım)",
+      "q": "(a) Let $X$ be an inner product space. Show that if $x_n\\to x$ and $y_n\\to y$, then $\\langle x_n,y_n\\rangle\\to\\langle x,y\\rangle$.\n(b) Let $T:X_1\\to X_2$ be a linear map between inner product spaces with $\\|Tx\\|=\\|x\\|$ for all $x$. Show that $\\langle Tx,Tx'\\rangle=\\langle x,x'\\rangle$ for all $x,x'\\in X_1$.",
+      "sk": "(a) “Ekle-çıkar”: $\\langle x_n,y_n\\rangle-\\langle x,y\\rangle$ farkına $\\langle x_n,y\\rangle$ ekleyip çıkar, iki parçayı ayrı ayrı Schwarz ile sınırla; yakınsak dizi sınırlı olduğu için $\\|x_n\\|$ kontrol altında. (b) Polarizasyon özdeşliği iç çarpımı yalnızca normlarla yazar; $T$ lineer ($T(x+i^kx')=Tx+i^kTx'$) ve normları koruyor $\\Rightarrow$ iç çarpımı da korur. Lineerlik burada şart.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "Yakınsak dizi sınırlı; $\\langle x_n,y\\rangle$ ekle-çıkar, iki parçayı Schwarz ile sınırla.",
+          "s": [
+            "Since $(x_n)$ converges, it is [[bounded ;; orthogonal to $x$ ;; constant ;; decreasing ## Yakınsak dizi sınırlı: $\\|x_n\\|\\le c$; böylece $\\|x_n\\|\\|y_n-y\\|\\to0$.]].",
+            "By the [[Schwarz inequality ;; parallelogram law ;; polarization identity ;; Pythagorean theorem]], // $$|\\langle x_n,y_n\\rangle-\\langle x,y\\rangle|=|\\langle x_n,y_n-y\\rangle+\\langle x_n-x,y\\rangle|\\le\\|x_n\\|\\|y_n-y\\|+\\|x_n-x\\|\\|y\\|\\longrightarrow0.$$"
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Polarizasyon: $\\langle u,v\\rangle=\\frac14\\sum_{k=0}^3i^k\\|u+i^kv\\|^2$ (reelde yalnız $k=0,2$).",
+          "s": [
+            "By the [[polarization identity ;; parallelogram law ;; Schwarz inequality ;; Pythagorean theorem ## Polarizasyon özdeşliği iç çarpımı yalnızca normlar cinsinden yazar.]] (complex case; in the real case keep only the terms $k=0,2$), // $$\\langle u,v\\rangle=\\frac14\\sum_{k=0}^3i^k\\|u+i^kv\\|^2\\qquad\\text{for all }u,v.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$T$ lineer ve normu koruyor: $\\|T(x+i^kx')\\|=\\|x+i^kx'\\|$ $\\Rightarrow\\langle Tx,Tx'\\rangle=\\langle x,x'\\rangle$.",
+          "s": [
+            "Since $T$ is [[linear ;; bounded ;; injective ;; self-adjoint ## Lineerlik şart: $Tx+i^kTx'=T(x+i^kx')$ olmasa normu koruma bu terimlere uygulanamazdı.]] and preserves norms, // $$\\langle Tx,Tx'\\rangle=\\frac14\\sum_{k=0}^3i^k\\|T(x+i^kx')\\|^2=\\frac14\\sum_{k=0}^3i^k\\|x+i^kx'\\|^2=\\langle x,x'\\rangle.$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.4",
+      "rank": 15,
+      "stars": 2,
+      "title": "Pisagor; dik aileler lineer bağımsızdır",
+      "why": "Toplamın normunun karesini iç çarpım olarak aç: $i\\ne j$ terimleri diklikten sıfır. Lineer bağımsızlık sonsuz bir aile için de **sonlu** alt kümelerle tanımlanır.",
+      "src": "Kreyszig 3.4, Lemma 3.4-2 · Problem #89, #92 · Ders notu Önerme 6.2, 6.3 · Derste işlendi (12 Kasım)",
+      "q": "Let $X$ be an inner product space.\n(a) If $x_1,\\dots,x_n$ are mutually orthogonal, show that $\\|x_1+\\cdots+x_n\\|^2=\\|x_1\\|^2+\\cdots+\\|x_n\\|^2$.\n(b) Show that any family of nonzero, mutually orthogonal vectors is linearly independent. In particular, every orthonormal set is linearly independent.\n(c) If $X$ is real and $\\|x\\|=\\|y\\|$, show that $\\langle x+y,x-y\\rangle=0$. What does this mean geometrically in $\\mathbb{R}^n$?",
+      "sk": "(a) Toplamın normunun karesini iç çarpım olarak aç: $n^2$ terim çıkar, $i\\ne j$ olanların hepsi diklikten sıfır. (b) Sonlu bir sıfır kombinasyonu al, normunun karesini (a) ile hesapla: $0=\\sum|c_i|^2\\|x_{\\alpha_i}\\|^2$; her terim $\\ge0$ ve $\\|x_{\\alpha_i}\\|\\ne0$ $\\Rightarrow$ bütün $c_i=0$. (c) Reel uzayda $\\langle x,y\\rangle=\\langle y,x\\rangle$, orta terimler sadeleşir; geometrik anlamı: eşkenar dörtgenin köşegenleri birbirine diktir.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$\\|\\sum_ix_i\\|^2=\\sum_{i,j}\\langle x_i,x_j\\rangle=\\sum_i\\|x_i\\|^2$: $i\\ne j$ terimleri sıfır.",
+          "s": [
+            "$\\big\\|\\sum_ix_i\\big\\|^2=\\big\\langle\\sum_ix_i,\\sum_jx_j\\big\\rangle=\\sum_{i,j}\\langle x_i,x_j\\rangle=\\sum_i\\langle x_i,x_i\\rangle=\\sum_i\\|x_i\\|^2$, // since [[$\\langle x_i,x_j\\rangle=0$ for $i\\ne j$ ;; $\\|x_i\\|=1$ for all $i$ ;; $\\langle x_i,x_j\\rangle=1$ for $i\\ne j$ ;; the $x_i$ are linearly independent ## Dik aile: $i\\ne j$ için $\\langle x_i,x_j\\rangle=0$; yalnızca köşegen terimler kalır.]]."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Sonlu sıfır kombinasyonu $c_1x_{\\alpha_1}+\\cdots+c_nx_{\\alpha_n}=0$; (a) ile $0=\\sum_i|c_i|^2\\|x_{\\alpha_i}\\|^2$.",
+          "s": [
+            "Let $\\{x_\\alpha\\}$ be nonzero and mutually orthogonal, // and suppose $c_1x_{\\alpha_1}+\\cdots+c_nx_{\\alpha_n}=0$ with [[distinct indices $\\alpha_1,\\dots,\\alpha_n$ ;; $c_1=\\cdots=c_n=1$ ;; $n=2$ ;; infinitely many indices ## Lineer bağımsızlık sonsuz bir aile için de sonlu alt kümelerle tanımlanır: sonlu bir sıfır kombinasyonu alınır.]].",
+            "The vectors $c_ix_{\\alpha_i}$ are mutually orthogonal, // so by (a) $$0=\\Big\\|\\sum_{i=1}^nc_ix_{\\alpha_i}\\Big\\|^2=\\sum_{i=1}^n|c_i|^2\\|x_{\\alpha_i}\\|^2.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Her terim $\\ge0$ ve $\\|x_{\\alpha_i}\\|\\ne0\\Rightarrow c_i=0$; ortonormal vektörler sıfırdan farklı.",
+          "s": [
+            "Each term is $\\ge0$ and [[$\\|x_{\\alpha_i}\\|\\ne0$ ;; $\\|x_{\\alpha_i}\\|=1$ ;; $c_i\\ge0$ ;; $\\langle x_{\\alpha_i},x_{\\alpha_j}\\rangle=0$ ## Aile sıfırdan farklı vektörlerden oluşuyor: $|c_i|^2\\|x_{\\alpha_i}\\|^2=0$'dan $c_i=0$ çıkar.]], // hence $c_i=0$ for all $i$.",
+            "Orthonormal vectors are nonzero, // so orthonormal sets are linearly independent."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "Reel: $\\langle x,y\\rangle=\\langle y,x\\rangle$; $\\langle x+y,x-y\\rangle=\\|x\\|^2-\\|y\\|^2=0$; eşkenar dörtgenin köşegenleri dik.",
+          "s": [
+            "$\\langle x+y,x-y\\rangle=\\|x\\|^2-\\langle x,y\\rangle+\\langle y,x\\rangle-\\|y\\|^2=\\|x\\|^2-\\|y\\|^2=0$, // since [[$\\langle x,y\\rangle=\\langle y,x\\rangle$ ;; $\\langle x,y\\rangle=0$ ;; $\\|x\\|=\\|y\\|=1$ ;; $\\langle x,y\\rangle=-\\langle y,x\\rangle$ ## Reel uzayda iç çarpım simetrik: orta terimler sadeleşir. Sondaki $=0$ ise $\\|x\\|=\\|y\\|$ hipotezinden.]] in a real space.",
+            "In $\\mathbb{R}^n$: the diagonals $x+y$ and $x-y$ of a [[rhombus ;; rectangle ;; trapezoid ;; general quadrilateral ## $\\|x\\|=\\|y\\|$: kenarları eşit paralelkenar, yani eşkenar dörtgen. Dikdörtgende köşegenler eşit uzunlukta olur, dik değil.]] (parallelogram with equal sides) are perpendicular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.5",
+      "rank": 16,
+      "stars": 2,
+      "title": "Konveks kümeler ve konveks kombinasyonlar",
+      "why": "Hocanın derste alıştırma olarak bıraktığı soru; bu tür alıştırmalar sınava girmeye çok elverişli. Konvekslik en yakın nokta teoreminde (S0.6) $\\frac{y_k+y_l}2\\in M$ adımında kullanılıyor.",
+      "src": "Ders notu Alıştırma 7.2 (derste verilen alıştırma) · Derste işlendi (12 Kasım)",
+      "q": "Let $X$ be a vector space.\n(a) Show that $C\\subseteq X$ is convex if and only if every convex combination $\\alpha_1x_1+\\cdots+\\alpha_nx_n$ of points $x_1,\\dots,x_n\\in C$ (with $\\alpha_i\\ge0$ and $\\sum_i\\alpha_i=1$) belongs to $C$.\n(b) Show that every subspace of $X$ is convex and that, if $X$ is normed, every closed ball $\\{x:\\|x-x_0\\|\\le r\\}$ is convex.",
+      "sk": "(a) $\\Leftarrow$ yönü bedava: $n=2$ durumu tanımın kendisi. $\\Rightarrow$ için $n$ üzerinden tümevarım: son katsayıyı ayır, kalan katsayıları toplamları $s=1-\\alpha_n$'e bölerek “normalize” et; $x=s\\,u+(1-s)\\,x_n$, $u=\\sum_{i<n}\\frac{\\alpha_i}{s}x_i\\in C$ (tümevarım hipotezi), sonra $x\\in[u,x_n]\\subseteq C$. (b) Alt uzay her lineer kombinasyonu içerir; yuvar için üçgen eşitsizliği yeter. Alt uzaylar konveks olduğu için en yakın nokta teoremi alt uzaylara da uygulanır (S0.7).",
+      "parts": [
+        {
+          "label": "(a) ($\\Leftarrow$)",
+          "sk": "$\\Leftarrow$: $n=2$; $tx+(1-t)y$ ($t\\in[0,1]$) bir konveks kombinasyon $\\Rightarrow[x,y]\\subseteq C$.",
+          "s": [
+            "Take [[$n=2$ ;; $n=1$ ;; $n=3$ ;; $t=\\tfrac12$ ## $\\Leftarrow$ yönü bedava: $n=2$ durumu konveksliğin tanımının kendisi.]]: $tx+(1-t)y$ with $t\\in[0,1]$ is a convex combination, // so $[x,y]\\subseteq C$."
+          ]
+        },
+        {
+          "label": "($\\Rightarrow$)",
+          "sk": "$\\Rightarrow$: $n$ üzerinden tümevarım; $\\alpha_n=1$ ise $x=x_n$; değilse $s:=1-\\alpha_n>0$, $x=s\\,u+(1-s)\\,x_n$.",
+          "s": [
+            "Induction on $n$. For $n=1$, $x=x_1\\in C$.",
+            "Assume the claim for $n-1$ points ($n\\ge2$) // and let $x=\\sum_{i=1}^n\\alpha_ix_i$ with $\\alpha_i\\ge0$, $\\sum_i\\alpha_i=1$.",
+            "If $\\alpha_n=1$, then $x=x_n\\in C$. // Otherwise $s:=$ [[$1-\\alpha_n$ ;; $\\alpha_n$ ;; $1+\\alpha_n$ ;; $n-1$ ## Son katsayı ayrılır; kalan katsayıların toplamı $s=\\sum_{i<n}\\alpha_i=1-\\alpha_n$.]] $=\\sum_{i<n}\\alpha_i>0$ and $$x=s\\,u+(1-s)\\,x_n,\\qquad u:=\\sum_{i=1}^{n-1}\\frac{\\alpha_i}{s}\\,x_i.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\alpha_i/s\\ge0$ ve toplamı $1$ $\\Rightarrow u\\in C$ (tümevarım hipotezi); $s\\in[0,1]$, $C$ konveks $\\Rightarrow x\\in[u,x_n]\\subseteq C$.",
+          "s": [
+            "The coefficients $\\alpha_i/s$ are $\\ge0$ and sum to $1$, // so $u\\in C$ by the [[induction hypothesis ;; convexity of $C$ ;; case $n=2$ ;; definition of $s$ ## $u$, $n-1$ noktanın konveks kombinasyonu: tümevarım hipotezi. Konvekslik sonraki cümlede, $u$ ile $x_n$ arasındaki doğru parçası için kullanılır.]].",
+            "Since $s\\in[0,1]$ and $C$ is convex, // $x\\in[u,x_n]\\subseteq C$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Alt uzay: $tx+(1-t)y\\in Y$ her skaler $t$ için. Yuvar: $\\|t(x-x_0)+(1-t)(y-x_0)\\|\\le tr+(1-t)r=r$.",
+          "s": [
+            "If $Y$ is a subspace and $x,y\\in Y$, then $tx+(1-t)y\\in Y$ for [[every scalar $t$ ;; $t\\in[0,1]$ only ;; $t=\\tfrac12$ only ;; no scalar $t$ ## Alt uzay her lineer kombinasyonu içerir; $t\\in[0,1]$ yalnızca özel durum.]], // in particular for $t\\in[0,1]$.",
+            "If $\\|x-x_0\\|\\le r$, $\\|y-x_0\\|\\le r$ and $t\\in[0,1]$, then // $$\\|tx+(1-t)y-x_0\\|=\\|t(x-x_0)+(1-t)(y-x_0)\\|\\le tr+(1-t)r=r.$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.7",
+      "rank": 17,
+      "stars": 2,
+      "title": "Tam alt uzayda en yakın nokta ve diklik",
+      "why": "“En yakın nokta” ile “dik ayak” aynı şey. Kilit seçim Schwarz ispatındakinin aynısı: $t=\\langle u,y\\rangle/\\|y\\|^2$. Projeksiyon teoremi (S0.9) buna dayanır.",
+      "src": "Kreyszig Lemma 3.3-2 · Ders notu Teorem 8.1 · Derste işlendi (12 Kasım)",
+      "q": "Let $Y$ be a complete subspace of an inner product space $X$ and $x\\in X$. Show that there is a unique $y_0\\in Y$ with $\\|x-y_0\\|=\\inf_{y\\in Y}\\|x-y\\|$, and that $y_0$ is the unique element of $Y$ such that $x-y_0\\perp Y$.",
+      "sk": "Varlık ve teklik S0.6'dan: alt uzay boş değil ve konveks (S0.5). Yeni olan diklik: $u=x-y_0$; her $y\\in Y$ ve her skaler $t$ için $y_0+ty\\in Y$, dolayısıyla $\\|u-ty\\|^2\\ge\\delta^2=\\|u\\|^2$. Aç, $t=\\langle u,y\\rangle/\\|y\\|^2$ seç (Schwarz ispatındaki seçim): geriye $-|\\langle u,y\\rangle|^2/\\|y\\|^2\\ge0$ kalır, yani $\\langle u,y\\rangle=0$. Teklik: $y_1-y_0$ hem $Y$'de hem $Y$'ye dik $\\Rightarrow$ kendine dik $\\Rightarrow0$. (Tersi de doğru: Pisagor ile dik ayak en yakın noktadır.)",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Alt uzay boş değil ve konveks $\\Rightarrow$ en yakın nokta teoremi: tek $y_0$, $\\|x-y_0\\|=\\delta$.",
+          "s": [
+            "A subspace is [[nonempty and convex ;; closed and bounded ;; open and convex ;; finite-dimensional ## En yakın nokta teoreminin hipotezleri: boş olmayan, konveks, tam küme. Tamlık zaten verilmiş.]], // so by the minimizing vector theorem there is a unique $y_0\\in Y$ with $\\|x-y_0\\|=\\delta:=\\inf_{y\\in Y}\\|x-y\\|$."
+          ]
+        },
+        {
+          "label": "$x-y_0\\perp Y$.",
+          "sk": "$u=x-y_0$, $0\\ne y\\in Y$, her skaler $t$: $y_0+ty\\in Y\\Rightarrow\\delta^2\\le\\|u-ty\\|^2$; aç.",
+          "s": [
+            "Put $u=x-y_0$ and let $0\\ne y\\in Y$.",
+            "For every scalar $t$, [[$y_0+ty\\in Y$ ;; $ty\\perp u$ ;; $\\|y_0+ty\\|=\\delta$ ;; $y_0+ty\\notin Y$ ## $Y$ alt uzay: $y_0+ty\\in Y$, dolayısıyla $x$'e uzaklığı en az $\\delta$.]], // hence $$\\delta^2\\le\\|x-(y_0+ty)\\|^2=\\|u-ty\\|^2=\\|u\\|^2-\\overline{t}\\langle u,y\\rangle-t\\langle y,u\\rangle+|t|^2\\|y\\|^2.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$t=\\langle u,y\\rangle/\\|y\\|^2$, $\\|u\\|^2=\\delta^2$: $\\delta^2\\le\\delta^2-|\\langle u,y\\rangle|^2/\\|y\\|^2\\Rightarrow\\langle u,y\\rangle=0$.",
+          "s": [
+            "With $t=$ [[$\\langle u,y\\rangle/\\|y\\|^2$ ;; $\\langle y,u\\rangle/\\|y\\|^2$ ;; $\\|u\\|/\\|y\\|$ ;; $\\langle u,y\\rangle/\\|y\\|$ ## Schwarz ispatındaki seçimin aynısı: $u$'nun $y$ doğrultusundaki izdüşüm katsayısı.]] and $\\|u\\|^2=\\delta^2$ this gives $\\delta^2\\le\\delta^2-|\\langle u,y\\rangle|^2/\\|y\\|^2$, // so $\\langle u,y\\rangle=0$."
+          ]
+        },
+        {
+          "label": "Uniqueness.",
+          "sk": "Teklik: $x-y_1\\perp Y$ ise $w=y_0-y_1=(x-y_1)-(x-y_0)\\perp Y$; $w\\in Y$ $\\Rightarrow\\langle w,w\\rangle=0$.",
+          "s": [
+            "If $y_1\\in Y$ and $x-y_1\\perp Y$, then $w=y_0-y_1=(x-y_1)-(x-y_0)\\perp Y$; // since [[$w\\in Y$ ;; $w\\perp x$ ;; $Y$ is complete ;; $y_1\\perp Y$ ## $w$ hem $Y$'de hem $Y$'ye dik: kendine dik, yani sıfır.]], $\\langle w,w\\rangle=0$, so $y_1=y_0$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.8",
+      "rank": 18,
+      "stars": 2,
+      "title": "$x\\perp y\\iff\\|x+\\alpha y\\|\\ge\\|x\\|$; konveks kümede açı koşulu",
+      "why": "İkisi de problem listesinden ve 12 Kasım dersinin doğrudan devamı. (a) S0.7'nin tek boyutlu hali; (b) $y_0$'dan $x_0$'a giden vektörle $M$'nin noktalarına giden vektörler arasındaki açı en az $90^\\circ$.",
+      "src": "Problem #94 (Kreyszig 3.2 #8) · Problem #93",
+      "q": "(a) Let $X$ be an inner product space. Show that $x\\perp y$ if and only if $\\|x+\\alpha y\\|\\ge\\|x\\|$ for all scalars $\\alpha$.\n(b) Let $H$ be a real inner product space and $M\\subseteq H$ a nonempty convex set. Suppose $x_0\\in H\\setminus M$ and $y_0\\in M$ is a point of $M$ closest to $x_0$. Prove that $\\langle y-y_0,x_0-y_0\\rangle\\le0$ for all $y\\in M$.",
+      "sk": "(a) S0.7'nin tek boyutlu hali: “$0$, $x$'e $\\{-\\alpha y\\}$ doğrusu üzerindeki en yakın nokta $\\iff x\\perp y$”. $\\Rightarrow$ Pisagor; $\\Leftarrow$ için Schwarz'daki seçim: $\\alpha=-\\langle x,y\\rangle/\\|y\\|^2$ ile $\\|x+\\alpha y\\|^2=\\|x\\|^2-|\\langle x,y\\rangle|^2/\\|y\\|^2$, $\\langle x,y\\rangle\\ne0$ ise bu $\\|x\\|^2$'den küçük. (b) Konvekslikten $y_t=y_0+t(y-y_0)\\in M$ ($0<t\\le1$); $\\|x_0-y_t\\|^2\\ge\\|x_0-y_0\\|^2$'yi aç, $t$'ye böl, $t\\to0^+$. $M$ alt uzaysa $y$ yerine $y_0\\pm y$ konarak eşitlik ve S0.7'deki diklik çıkar.",
+      "parts": [
+        {
+          "label": "(a) ($\\Rightarrow$)",
+          "sk": "$x\\perp\\alpha y$, Pisagor: $\\|x+\\alpha y\\|^2=\\|x\\|^2+|\\alpha|^2\\|y\\|^2\\ge\\|x\\|^2$.",
+          "s": [
+            "If $x\\perp y$, then $x\\perp\\alpha y$ // and by [[Pythagoras ;; the Schwarz inequality ;; the parallelogram law ;; the triangle inequality]] $\\|x+\\alpha y\\|^2=\\|x\\|^2+|\\alpha|^2\\|y\\|^2\\ge\\|x\\|^2$."
+          ]
+        },
+        {
+          "label": "($\\Leftarrow$)",
+          "sk": "$\\langle x,y\\rangle\\ne0$ varsay ($y\\ne0$); $\\alpha=-\\langle x,y\\rangle/\\|y\\|^2$ ile $\\|x+\\alpha y\\|^2<\\|x\\|^2$: çelişki.",
+          "s": [
+            "Suppose $\\langle x,y\\rangle\\ne0$; then $y\\ne0$.",
+            "With $\\alpha=$ [[$-\\langle x,y\\rangle/\\|y\\|^2$ ;; $\\langle x,y\\rangle/\\|y\\|^2$ ;; $-\\langle y,x\\rangle/\\|y\\|^2$ ;; $-\\|x\\|/\\|y\\|$ ## Schwarz ispatındaki seçim, eksi işaretiyle: $x+\\alpha y$, $x$'ten $y$ doğrultusundaki bileşeni çıkarır.]], // $$\\|x+\\alpha y\\|^2=\\|x\\|^2+\\overline{\\alpha}\\langle x,y\\rangle+\\alpha\\langle y,x\\rangle+|\\alpha|^2\\|y\\|^2=\\|x\\|^2-\\frac{|\\langle x,y\\rangle|^2}{\\|y\\|^2}<\\|x\\|^2,$$ a contradiction.",
+            "Hence $\\langle x,y\\rangle=0$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Konvekslik: $y_t:=(1-t)y_0+ty=y_0+t(y-y_0)\\in M$ ($0<t\\le1$); minimallik: $\\|x_0-y_t\\|^2\\ge\\|x_0-y_0\\|^2$.",
+          "s": [
+            "Let $y\\in M$ and $0<t\\le1$.",
+            "By [[convexity ;; completeness of $M$ ;; minimality of $y_0$ ;; closedness of $M$ ## $y_t$, $y_0$ ile $y$ arasındaki doğru parçasında: $M$'de olması konvekslik. Minimallik eşitsizliği veren adımda kullanılır.]] $y_t:=(1-t)y_0+ty=y_0+t(y-y_0)\\in M$, // so $\\|x_0-y_t\\|^2\\ge\\|x_0-y_0\\|^2$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$H$ reel: $\\|x_0-y_t\\|^2=\\|x_0-y_0\\|^2-2t\\langle y-y_0,x_0-y_0\\rangle+t^2\\|y-y_0\\|^2$; $t$'ye böl, $t\\to0^+$.",
+          "s": [
+            "Since $H$ is [[real ;; complete ;; finite-dimensional ;; separable ## Reel uzayda $\\langle a,b\\rangle=\\langle b,a\\rangle$: iki karma terim birleşip $-2t\\langle y-y_0,x_0-y_0\\rangle$ olur.]], // $$\\|x_0-y_t\\|^2=\\|(x_0-y_0)-t(y-y_0)\\|^2=\\|x_0-y_0\\|^2-2t\\langle y-y_0,x_0-y_0\\rangle+t^2\\|y-y_0\\|^2.$$",
+            "Hence $2t\\langle y-y_0,x_0-y_0\\rangle\\le t^2\\|y-y_0\\|^2$. // Dividing by $t>0$ and letting [[$t\\to0^+$ ;; $t\\to1$ ;; $t\\to\\infty$ ;; $y\\to y_0$]] gives $\\langle y-y_0,x_0-y_0\\rangle\\le0$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.11",
+      "rank": 19,
+      "stars": 2,
+      "title": "$Y^{\\perp\\perp}=Y$; yoğunluk kriteri",
+      "why": "İkisi de projeksiyon teoreminin (S0.9) doğrudan uygulaması. (b)'deki kriter S0.14'te (total kümeler) ve Riesz Teoremi'nin ispatında kullanılıyor; $H$'nin tam olması burada gerekli.",
+      "src": "Kreyszig Lemma 3.3-6, 3.3-7 · Problem #109(a)",
+      "q": "(a) Let $Y$ be a complete subspace of an inner product space $X$ (for example, a closed subspace of a Hilbert space). Show that $Y^{\\perp\\perp}=Y$.\n(b) Let $H$ be a Hilbert space and $\\emptyset\\ne M\\subseteq H$. Show that $\\operatorname{span}M$ is dense in $H$ if and only if $M^\\perp=\\{0\\}$.",
+      "sk": "(a) $Y\\subseteq Y^{\\perp\\perp}$ her zaman doğru. Tersi için $x\\in Y^{\\perp\\perp}$'yi $x=y+z$ diye ayır (projeksiyon teoremi); $z=x-y$ hem $Y^\\perp$'de hem $Y^{\\perp\\perp}$'de olduğundan kendine dik, yani $0$. (b) $V=\\overline{\\operatorname{span}M}$ kapalı alt uzay ve S0.10'a göre $V^\\perp=M^\\perp$. Projeksiyon teoremi $H=V\\oplus V^\\perp$ verir; dolayısıyla $V=H\\iff V^\\perp=\\{0\\}\\iff M^\\perp=\\{0\\}$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$Y\\subseteq Y^{\\perp\\perp}$; $x\\in Y^{\\perp\\perp}$: $x=y+z$, $z=x-y\\in Y^\\perp\\cap Y^{\\perp\\perp}\\Rightarrow z=0$.",
+          "s": [
+            "If $y\\in Y$, then $y\\perp z$ for every $z\\in Y^\\perp$, // so [[$Y\\subseteq Y^{\\perp\\perp}$ ;; $Y^{\\perp\\perp}\\subseteq Y$ ;; $Y^\\perp\\subseteq Y$ ;; $Y=Y^\\perp$]].",
+            "Conversely let $x\\in Y^{\\perp\\perp}$. // By the [[projection theorem ;; Riesz representation theorem ;; Hahn–Banach theorem ;; Bessel inequality ## $Y$ tam: $X=Y\\oplus Y^\\perp$ (S0.9(b)).]] $x=y+z$ with $y\\in Y$, $z\\in Y^\\perp$.",
+            "Since $Y\\subseteq Y^{\\perp\\perp}$ and $Y^{\\perp\\perp}$ is a subspace, $z=x-y\\in Y^{\\perp\\perp}$.",
+            "Thus $z\\in Y^\\perp\\cap Y^{\\perp\\perp}$, // so $\\langle z,z\\rangle=0$ and $x=y\\in Y$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$V=\\overline{\\operatorname{span}M}$ kapalı $\\Rightarrow$ tam; S0.10: $V^\\perp=M^\\perp$. $V=H\\Rightarrow M^\\perp=H^\\perp=\\{0\\}$.",
+          "s": [
+            "Let $V=\\overline{\\operatorname{span}M}$. // It is a closed subspace of $H$, hence [[complete ;; dense ;; finite-dimensional ;; equal to $H$ ## Hilbert uzayında kapalı alt uzay tam; projeksiyon teoremi bu yüzden uygulanabiliyor.]], and by the previous problem $V^\\perp=M^\\perp$.",
+            "If $V=H$, then $M^\\perp=H^\\perp=\\{0\\}$ // (if $x\\perp H$, then [[$\\langle x,x\\rangle=0$ ;; $x\\in M$ ;; $\\|x\\|=1$ ;; $x\\in\\operatorname{span}M$]])."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Tersine $M^\\perp=\\{0\\}\\Rightarrow V^\\perp=\\{0\\}$; projeksiyon teoremi $H=V\\oplus V^\\perp=V$.",
+          "s": [
+            "Conversely, if $M^\\perp=\\{0\\}$, then $V^\\perp=\\{0\\}$ // and the projection theorem gives [[$H=V\\oplus V^\\perp=V$ ;; $H=V^\\perp$ ;; $V=\\{0\\}$ ;; $H=M\\oplus M^\\perp$ ## $V$ kapalı alt uzay: $H=V\\oplus V^\\perp$; $V^\\perp=\\{0\\}$ olduğundan $H=V$.]], i.e. $\\operatorname{span}M$ is dense."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.12",
+      "rank": 20,
+      "stars": 2,
+      "title": "Uzaklık hesabı ($L^2$'de en yakın nokta)",
+      "why": "Listede iki tane olduğuna göre hoca bu tip bir hesap sorusu sorabilir. Sonlu boyutlu alt uzay tamdır: en yakın nokta $y_0$ vardır ve $x-y_0\\perp Z$ koşuluyla belirlenir (S0.7).",
+      "src": "Problem #96, #97",
+      "q": "(a) In the real Hilbert space $L^2[0,1]$ with $\\langle f,g\\rangle=\\int_0^1f(t)g(t)\\,dt$, let $Z=\\operatorname{span}\\{e^{-t}\\}$. Compute the distance of $e^t$ to $Z$.\n(b) Let $Z=\\operatorname{span}\\{1,\\sin t,\\cos t\\}$ and $x(t)=t$. Find $\\operatorname{dist}(x,Z)$ in $L^2[-\\pi,\\pi]$.",
+      "sk": "Genel olgu: $Z$'nin dik bir bazı $\\{z_1,\\dots,z_n\\}$ varsa $y_0=\\sum_k\\frac{\\langle x,z_k\\rangle}{\\|z_k\\|^2}z_k$ ve Pisagor ile $\\operatorname{dist}(x,Z)^2=\\|x\\|^2-\\sum_k\\frac{|\\langle x,z_k\\rangle|^2}{\\|z_k\\|^2}$. Baz dik değilse önce Gram–Schmidt ya da normal denklemler: $\\langle x-\\sum_jc_jz_j,z_k\\rangle=0$. (a) Tek vektör $z=e^{-t}$: $\\operatorname{dist}^2=\\|e^t\\|^2-\\langle e^t,e^{-t}\\rangle^2/\\|e^{-t}\\|^2$. (b) $1,\\sin t,\\cos t$ zaten $[-\\pi,\\pi]$'de dik; $t$ tek fonksiyon olduğu için yalnızca $\\sin t$ bileşeni kalır.",
+      "parts": [
+        {
+          "label": "General fact.",
+          "sk": "Dik baz: $Z$ sonlu boyutlu $\\Rightarrow$ tam; $y_0=\\sum_k\\frac{\\langle x,z_k\\rangle}{\\|z_k\\|^2}z_k$, $x-y_0\\perp Z$; Pisagor: $\\operatorname{dist}^2=\\|x\\|^2-\\sum_k\\frac{|\\langle x,z_k\\rangle|^2}{\\|z_k\\|^2}$.",
+          "s": [
+            "If $Z=\\operatorname{span}\\{z_1,\\dots,z_n\\}$ with $z_k\\ne0$ mutually orthogonal, // then $Z$ is finite-dimensional, hence [[complete ;; dense ;; orthonormal ;; equal to $X$ ## Sonlu boyutlu alt uzay tam: en yakın nokta teoremi (S0.7) uygulanabilir.]].",
+            "Let $y_0=\\sum_k\\frac{\\langle x,z_k\\rangle}{\\|z_k\\|^2}z_k$. // Then $\\langle x-y_0,z_j\\rangle=\\langle x,z_j\\rangle-\\langle x,z_j\\rangle=0$ for each $j$, so [[$x-y_0\\perp Z$ ;; $y_0\\perp Z$ ;; $x\\perp Z$ ;; $x-y_0\\in Z$ ## S0.7: en yakın nokta, $x-y_0\\perp Z$ koşuluyla belirlenir.]] and $y_0$ is the nearest point.",
+            "By [[Pythagoras ;; the Schwarz inequality ;; the parallelogram law ;; Bessel's inequality ## $x=y_0+(x-y_0)$ ve $x-y_0\\perp y_0$: $\\|x\\|^2=\\|y_0\\|^2+\\|x-y_0\\|^2$.]], // $$\\operatorname{dist}(x,Z)^2=\\|x-y_0\\|^2=\\|x\\|^2-\\|y_0\\|^2=\\|x\\|^2-\\sum_k\\frac{|\\langle x,z_k\\rangle|^2}{\\|z_k\\|^2}.$$"
+          ]
+        },
+        {
+          "label": "(a)",
+          "sk": "$\\langle e^t,e^{-t}\\rangle=1$, $\\|e^{-t}\\|^2=\\frac{1-e^{-2}}2$, $\\|e^t\\|^2=\\frac{e^2-1}2$; $\\operatorname{dist}^2=\\frac{e^4-6e^2+1}{2(e^2-1)}$, $\\operatorname{dist}\\approx0.939$.",
+          "s": [
+            "$\\langle e^t,e^{-t}\\rangle=\\int_0^1dt=1$, $\\|e^{-t}\\|^2=\\int_0^1e^{-2t}dt=$ [[$\\frac{1-e^{-2}}2$ ;; $\\frac{e^2-1}2$ ;; $1-e^{-1}$ ;; $\\frac{1-e^{-2}}4$ ## $\\int_0^1e^{-2t}dt=\\big[-\\tfrac12e^{-2t}\\big]_0^1=\\frac{1-e^{-2}}2$.]], $\\|e^t\\|^2=\\int_0^1e^{2t}dt=\\frac{e^2-1}2$.",
+            "Hence $$\\operatorname{dist}^2=\\frac{e^2-1}2-\\frac{2}{1-e^{-2}}=\\frac{e^2-1}2-\\frac{2e^2}{e^2-1}=\\frac{e^4-6e^2+1}{2(e^2-1)},\\qquad\\operatorname{dist}\\approx0.939.$$"
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$1,\\sin t,\\cos t$ dik, $\\|\\sin t\\|^2=\\pi$; $t$ ve $t\\cos t$ tek $\\Rightarrow$ yalnız $\\langle t,\\sin t\\rangle=2\\pi$; $y_0=2\\sin t$, $\\operatorname{dist}^2=\\frac{2\\pi^3}3-4\\pi$.",
+          "s": [
+            "$1,\\sin t,\\cos t$ are mutually orthogonal in $L^2[-\\pi,\\pi]$ with $\\|\\sin t\\|^2=$ [[$\\pi$ ;; $2\\pi$ ;; $1$ ;; $\\pi/2$ ## $\\int_{-\\pi}^{\\pi}\\sin^2t\\,dt=\\pi$.]].",
+            "Since $t$ and $t\\cos t$ are [[odd ;; even ;; periodic ;; nonnegative ## Tek fonksiyonun simetrik aralıktaki integrali $0$: $\\langle t,1\\rangle=\\langle t,\\cos t\\rangle=0$.]], $\\langle t,1\\rangle=\\langle t,\\cos t\\rangle=0$, // and $\\langle t,\\sin t\\rangle=\\big[-t\\cos t+\\sin t\\big]_{-\\pi}^{\\pi}=2\\pi$.",
+            "So $y_0=$ [[$2\\sin t$ ;; $\\sin t$ ;; $2\\pi\\sin t$ ;; $\\frac{2}{\\pi}\\sin t$ ## $\\frac{\\langle t,\\sin t\\rangle}{\\|\\sin t\\|^2}=\\frac{2\\pi}{\\pi}=2$.]] and $$\\operatorname{dist}^2=\\int_{-\\pi}^{\\pi}t^2\\,dt-\\frac{(2\\pi)^2}{\\pi}=\\frac{2\\pi^3}3-4\\pi,\\qquad\\operatorname{dist}=\\sqrt{\\tfrac{2\\pi^3}3-4\\pi}\\approx2.847.$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.13",
+      "rank": 21,
+      "stars": 2,
+      "title": "Bessel eşitsizliği",
+      "why": "$y_n=\\sum_{k\\le n}\\langle x,e_k\\rangle e_k$, $x$'in ilk $n$ vektörün gerdiği alt uzaya dik izdüşümü. Burada tamlık gerekmez; Parseval (S0.14) buna dayanır.",
+      "src": "Kreyszig Teorem 3.4-6 · Sıradaki konu",
+      "q": "Let $(e_k)$ be an orthonormal sequence in an inner product space $X$. Show that for every $x\\in X$ $$\\sum_{k=1}^\\infty|\\langle x,e_k\\rangle|^2\\le\\|x\\|^2.$$ Deduce that $\\langle x,e_k\\rangle\\to0$ as $k\\to\\infty$.",
+      "sk": "$y_n=\\sum_{k\\le n}\\langle x,e_k\\rangle e_k$, $x$'in ilk $n$ vektörün gerdiği alt uzaya dik izdüşümü (S0.12'deki formül, $\\|e_k\\|=1$ ile). Kilit gözlem: $x-y_n$ her $e_j$'ye ($j\\le n$) dik, dolayısıyla $y_n$'ye de dik. Pisagor: $\\|x\\|^2=\\|y_n\\|^2+\\|x-y_n\\|^2\\ge\\|y_n\\|^2$; yine Pisagor ile $\\|y_n\\|^2=\\sum_{k\\le n}|\\langle x,e_k\\rangle|^2$. Kısmi toplamlar sınırlı ve terimler pozitif $\\Rightarrow$ seri yakınsar; yakınsak serinin terimleri sıfıra gider. Tamlık gerekmez.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$y_n=\\sum_{k\\le n}\\langle x,e_k\\rangle e_k$; $\\langle x-y_n,e_j\\rangle=0$ ($j\\le n$) $\\Rightarrow x-y_n\\perp y_n$.",
+          "s": [
+            "Fix $n$ and let $y_n=\\sum_{k=1}^n\\langle x,e_k\\rangle e_k$.",
+            "For $j\\le n$, $\\langle x-y_n,e_j\\rangle=\\langle x,e_j\\rangle-\\langle x,e_j\\rangle=0$, // so [[$x-y_n\\perp y_n$ ;; $x\\perp y_n$ ;; $y_n\\perp e_j$ ;; $x-y_n=0$ ## $x-y_n$ her $e_j$'ye ($j\\le n$) dik, dolayısıyla onların lineer kombinasyonu $y_n$'ye de dik.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Pisagor (iki kez): $\\|x\\|^2=\\|y_n\\|^2+\\|x-y_n\\|^2\\ge\\|y_n\\|^2=\\sum_{k\\le n}|\\langle x,e_k\\rangle|^2$.",
+          "s": [
+            "By [[Pythagoras ;; the Schwarz inequality ;; the parallelogram law ;; the triangle inequality ## Bir kez $x=y_n+(x-y_n)$ ayrışımında, bir kez $y_n$'yi oluşturan dik terimlerde (S0.4(a)).]] (twice), // $$\\|x\\|^2=\\|y_n\\|^2+\\|x-y_n\\|^2\\ge\\|y_n\\|^2=\\sum_{k=1}^n|\\langle x,e_k\\rangle|^2.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Negatif olmayan terimli serinin kısmi toplamları $\\le\\|x\\|^2$ $\\Rightarrow$ seri yakınsar; $|\\langle x,e_k\\rangle|^2\\to0$.",
+          "s": [
+            "The partial sums of the series $\\sum_k|\\langle x,e_k\\rangle|^2$ of nonnegative terms are [[bounded by $\\|x\\|^2$ ;; equal to $\\|x\\|^2$ ;; decreasing ;; Cauchy in $X$]]; // hence the series converges and its sum is $\\le\\|x\\|^2$.",
+            "In particular $|\\langle x,e_k\\rangle|^2\\to0$, // i.e. $\\langle x,e_k\\rangle\\to0$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S0.14",
+      "rank": 22,
+      "stars": 2,
+      "title": "Total ortonormal dizi $\\iff$ Parseval",
+      "why": "Geçen yılın final S4'ü (S6.1) “total” kavramını kullanıyordu. Halka şeklinde ispat; $H$'nin tamlığı yalnızca (ii)$\\Rightarrow$(iii)'te, serinin yakınsamasında kullanılıyor.",
+      "src": "Kreyszig Teorem 3.5-2, 3.6-2, 3.6-3 · Sıradaki konu",
+      "q": "Let $(e_k)$ be an orthonormal sequence in a Hilbert space $H$ and $M=\\{e_k\\}$. Show that the following are equivalent:\n(i) $M$ is total in $H$ (i.e. $\\operatorname{span}M$ is dense);\n(ii) if $\\langle x,e_k\\rangle=0$ for all $k$, then $x=0$;\n(iii) (Parseval) $\\|x\\|^2=\\sum_k|\\langle x,e_k\\rangle|^2$ for every $x\\in H$.",
+      "sk": "Halka: (i)$\\Rightarrow$(ii): S0.10'dan $M^\\perp=(\\overline{\\operatorname{span}M})^\\perp=H^\\perp=\\{0\\}$. (ii)$\\Rightarrow$(iii): Fourier serisi $\\sum\\langle x,e_k\\rangle e_k$ yakınsar, çünkü kısmi toplamları Cauchy (Pisagor ile $\\|s_n-s_m\\|^2=\\sum_{m<k\\le n}|\\langle x,e_k\\rangle|^2$ ve Bessel, S0.13); $H$ tam $\\Rightarrow s_n\\to y$. Süreklilikten $\\langle y,e_j\\rangle=\\langle x,e_j\\rangle$, yani $x-y\\perp M$; (ii)'den $x=y$. Parseval, $\\|s_n\\|^2$'nin limiti. (iii)$\\Rightarrow$(i): $\\|x-s_n\\|^2=\\|x\\|^2-\\|s_n\\|^2\\to0$ ve $s_n\\in\\operatorname{span}M$. $H$'nin tamlığı yalnız (ii)$\\Rightarrow$(iii)'te.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$s_n=\\sum_{k\\le n}\\langle x,e_k\\rangle e_k$; Bessel ispatındaki gibi $x-s_n\\perp s_n$, $\\|s_n\\|^2=\\sum_{k\\le n}|\\langle x,e_k\\rangle|^2$.",
+          "s": [
+            "Let $s_n=\\sum_{k=1}^n\\langle x,e_k\\rangle e_k$. // As in the proof of [[Bessel's inequality ;; the projection theorem ;; the Riesz representation theorem ;; the Schwarz inequality]], $x-s_n\\perp s_n$ and $\\|s_n\\|^2=\\sum_{k\\le n}|\\langle x,e_k\\rangle|^2$."
+          ]
+        },
+        {
+          "label": "(i)$\\Rightarrow$(ii):",
+          "sk": "(i)$\\Rightarrow$(ii): $x\\perp M\\Rightarrow x\\in M^\\perp=(\\overline{\\operatorname{span}M})^\\perp=H^\\perp\\Rightarrow\\langle x,x\\rangle=0$.",
+          "s": [
+            "If $x\\perp M$, then $x\\in M^\\perp=(\\overline{\\operatorname{span}M})^\\perp=$ [[$H^\\perp$ ;; $M$ ;; $\\operatorname{span}M$ ;; $H$ ## (i): $\\overline{\\operatorname{span}M}=H$; S0.10: $M^\\perp=(\\overline{\\operatorname{span}M})^\\perp$.]], // so $\\langle x,x\\rangle=0$ and $x=0$."
+          ]
+        },
+        {
+          "label": "(ii)$\\Rightarrow$(iii):",
+          "sk": "(ii)$\\Rightarrow$(iii): $\\|s_n-s_m\\|^2=\\sum_{k=m+1}^n|\\langle x,e_k\\rangle|^2\\to0$ (Bessel) $\\Rightarrow$ Cauchy; $H$ tam $\\Rightarrow s_n\\to y$.",
+          "s": [
+            "For $m<n$, $\\|s_n-s_m\\|^2=\\sum_{k=m+1}^n|\\langle x,e_k\\rangle|^2\\to0$ as $m,n\\to\\infty$, // by [[Bessel's inequality ;; Parseval's identity ;; the Schwarz inequality ;; completeness of $H$ ## Bessel: $\\sum_k|\\langle x,e_k\\rangle|^2$ yakınsak, kuyrukları sıfıra gider. Parseval burada ispatlanan şey.]].",
+            "So $(s_n)$ is Cauchy and, $H$ being [[complete ;; separable ;; finite-dimensional ;; reflexive ## Tamlık yalnızca burada kullanılıyor: Cauchy dizisinin limiti $H$'de.]], $s_n\\to y\\in H$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Süreklilik: $\\langle y,e_j\\rangle=\\lim_n\\langle s_n,e_j\\rangle=\\langle x,e_j\\rangle\\Rightarrow x-y\\perp M$; (ii) $\\Rightarrow x=y$; $\\|x\\|^2=\\lim_n\\|s_n\\|^2$.",
+          "s": [
+            "By continuity of the inner product, $\\langle y,e_j\\rangle=\\lim_n\\langle s_n,e_j\\rangle=\\langle x,e_j\\rangle$ for every $j$, // so [[$x-y\\perp M$ ;; $x\\perp M$ ;; $y\\perp M$ ;; $x-y\\in M$]] and $x=y$ by (ii).",
+            "Hence $\\|x\\|^2=\\lim_n\\|s_n\\|^2=\\sum_k|\\langle x,e_k\\rangle|^2$."
+          ]
+        },
+        {
+          "label": "(iii)$\\Rightarrow$(i):",
+          "sk": "(iii)$\\Rightarrow$(i): Pisagor $\\|x-s_n\\|^2=\\|x\\|^2-\\|s_n\\|^2\\to0$; $s_n\\in\\operatorname{span}M\\Rightarrow x\\in\\overline{\\operatorname{span}M}$.",
+          "s": [
+            "By Pythagoras, $\\|x-s_n\\|^2=$ [[$\\|x\\|^2-\\|s_n\\|^2$ ;; $\\|x\\|^2+\\|s_n\\|^2$ ;; $\\|s_n\\|^2-\\|x\\|^2$ ;; $\\|x\\|\\,\\|s_n\\|$ ## $x=s_n+(x-s_n)$ ve $x-s_n\\perp s_n$: $\\|x\\|^2=\\|s_n\\|^2+\\|x-s_n\\|^2$. Sıfıra gitmesi Parseval'dan.]] $=\\|x\\|^2-\\sum_{k\\le n}|\\langle x,e_k\\rangle|^2\\to0$.",
+            "Thus $s_n\\to x$ with $s_n\\in\\operatorname{span}M$, // so every $x$ lies in [[$\\overline{\\operatorname{span}M}$ ;; $\\operatorname{span}M$ ;; $M^\\perp$ ;; $M$ ## $x$, $\\operatorname{span}M$'deki $s_n$'lerin limiti: kapanışta. Total: $\\operatorname{span}M$ yoğun.]], i.e. $M$ is total."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S1.5",
+      "rank": 23,
+      "stars": 2,
+      "title": "$N(T^*T)=N(T)$",
+      "why": "Geçen yıl finalde soruldu (Ekstra 1). Numara: sıfır olduğunu göstereceğin vektörün normunun karesini iç çarpım olarak yaz.",
+      "src": "Problem #134'ün genel hali · Geçen yıl soruldu (final Ekstra 1)",
+      "q": "Let $H$ be a Hilbert space and $T:H\\to H$ a bounded linear operator. Show that $N(T^*T)=N(T)$.",
+      "sk": "Bir yön bariz: $Tx=0\\Rightarrow T^*Tx=0$. Diğer yön: normun karesini iç çarpım olarak yaz, $\\|Tx\\|^2=\\langle Tx,Tx\\rangle=\\langle T^*Tx,x\\rangle=0$. Not: aynı numarayla $N(TT^*)=N(T^*)$; $T$ normal ise dördü de eşit: $N(T)=N(T^*)=N(T^*T)=N(TT^*)$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Bir yön bariz: $Tx=0\\Rightarrow T^*Tx=0$.",
+          "s": [
+            "If $Tx=0$, then $T^*Tx=0$; // hence [[$N(T)\\subseteq N(T^*T)$ ;; $N(T^*T)\\subseteq N(T)$ ;; $N(T^*)\\subseteq N(T)$ ;; $R(T)\\subseteq N(T^*)$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Diğer yön: $\\|Tx\\|^2=\\langle Tx,Tx\\rangle=\\langle T^*Tx,x\\rangle=0$.",
+          "s": [
+            "Conversely, if $T^*Tx=0$, then $$\\|Tx\\|^2=\\langle Tx,Tx\\rangle=\\langle T^*Tx,x\\rangle=\\langle0,x\\rangle=0,$$ // so [[$Tx=0$ ;; $x=0$ ;; $T^*x=0$ ;; $T=0$]].",
+            "Therefore $N(T^*T)=N(T)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2.1",
+      "rank": 24,
+      "stars": 2,
+      "title": "Self-adjoint: $\\langle Tx,x\\rangle$ reel, çarpım, limit",
+      "why": "Geçen yıl doğrudan sorulmadı, bu yüzden bu yıl sorulma ihtimali yüksek. (a)'nın tersinde “$H$ kompleks” şartı: “nerede kullandın?”",
+      "src": "Kreyszig Lemma 3.9-3, Teorem 3.10-3, 3.10-4, 3.10-5",
+      "q": "Let $H$ be a Hilbert space and $S,T,T_n:H\\to H$ bounded linear operators.\n(a) Show that if $T$ is self-adjoint, then $\\langle Tx,x\\rangle$ is real for all $x$. Conversely, if $H$ is complex and $\\langle Tx,x\\rangle$ is real for all $x$, show that $T$ is self-adjoint.\n(b) If $S$ and $T$ are self-adjoint, show that $ST$ is self-adjoint if and only if $ST=TS$.\n(c) If each $T_n$ is self-adjoint and $\\|T_n-T\\|\\to0$, show that $T$ is self-adjoint.",
+      "sk": "(a) İlk yön eşlenik simetriden tek satır. Tersi için Lemma 3.9-3: kompleks uzayda her $x$ için $\\langle Ax,x\\rangle=0$ ise $A=0$; polarizasyon: $x$ yerine $x+\\alpha y$, $\\alpha=1$ ve $\\alpha=i$. Sonra lemma $A=T-T^*$'a. Reel uzayda yanlış: $\\mathbb{R}^2$'de $90^\\circ$ döndürme. (b) S1.4(b): $(ST)^*=T^*S^*=TS$. (c) Toplama kuralı ve $\\|A^*\\|=\\|A\\|$: $\\|T^*-T\\|$'yi üçgen eşitsizliğiyle $T_n$ üzerinden böl.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "İlk yön eşlenik simetriden: $\\langle Tx,x\\rangle=\\langle x,Tx\\rangle=\\overline{\\langle Tx,x\\rangle}$.",
+          "s": [
+            "If $T=T^*$, then $\\langle Tx,x\\rangle=\\langle x,Tx\\rangle=\\overline{\\langle Tx,x\\rangle}$, // so [[$\\langle Tx,x\\rangle\\in\\mathbb{R}$ ;; $\\langle Tx,x\\rangle\\ge0$ ;; $\\langle Tx,x\\rangle=0$ ;; $Tx=x$]]."
+          ]
+        },
+        {
+          "label": "Lemma.",
+          "sk": "Lemma (kompleks $H$): $\\langle Ax,x\\rangle=0\\ \\forall x\\Rightarrow A=0$; $x+\\alpha y$ koy, $\\alpha=1$ ve $\\alpha=i$, topla, $y=Ax$.",
+          "s": [
+            "If $H$ is [[complex ;; real ;; complete ;; separable ## Lemma reel uzayda yanlış: $\\mathbb{R}^2$'de $90^\\circ$ döndürme için $\\langle Ax,x\\rangle=0$ ama $A\\ne0$. $\\alpha=i$ seçimi kompleks skaler ister.]] and $\\langle Ax,x\\rangle=0$ for all $x$, then $A=0$.",
+            "Indeed, for $x,y\\in H$ and a scalar $\\alpha$, $$0=\\langle A(x+\\alpha y),x+\\alpha y\\rangle=\\overline{\\alpha}\\langle Ax,y\\rangle+\\alpha\\langle Ay,x\\rangle.$$",
+            "[[$\\alpha=1$ ;; $\\alpha=i$ ;; $\\alpha=0$]] gives $\\langle Ax,y\\rangle+\\langle Ay,x\\rangle=0$, // and [[$\\alpha=i$ ;; $\\alpha=1$ ;; $\\alpha=0$]] gives $-i\\langle Ax,y\\rangle+i\\langle Ay,x\\rangle=0$, i.e. $\\langle Ax,y\\rangle-\\langle Ay,x\\rangle=0$.",
+            "Adding, $\\langle Ax,y\\rangle=0$ for all $x,y$; // taking [[$y=Ax$ ;; $y=x$ ;; $x=Ay$ ;; $y=0$]] gives $Ax=0$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Tersi: $\\langle Tx,x\\rangle$ reel $\\Rightarrow\\langle(T-T^*)x,x\\rangle=0$; lemmayı $A=T-T^*$'a uygula.",
+          "s": [
+            "Now if $\\langle Tx,x\\rangle$ is real, then $\\langle Tx,x\\rangle=\\overline{\\langle Tx,x\\rangle}=\\langle x,Tx\\rangle=\\langle T^*x,x\\rangle$, // so $\\langle(T-T^*)x,x\\rangle=0$ for all $x$, and by the lemma [[$T=T^*$ ;; $T=0$ ;; $T^*T=I$ ;; $T=-T^*$ ## Lemma $A=T-T^*$'a uygulanır: $T-T^*=0$.]]."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "S1.4(b): $(ST)^*=T^*S^*=TS$.",
+          "s": [
+            "$(ST)^*=T^*S^*=TS$. // Hence $ST=(ST)^*$ if and only if [[$ST=TS$ ;; $ST=I$ ;; $S=T$ ;; $ST=0$]]."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "$(A-B)^*=A^*-B^*$ ve $\\|A^*\\|=\\|A\\|$; üçgen eşitsizliği $T_n$ üzerinden: $\\|T^*-T\\|\\le2\\|T_n-T\\|\\to0$.",
+          "s": [
+            "Using [[$(A-B)^*=A^*-B^*$ ;; $(A-B)^*=B^*-A^*$ ;; $(A-B)^*=A^*+B^*$]] and [[$\\|A^*\\|=\\|A\\|$ ;; $\\|A^*\\|=\\|A\\|^2$ ;; $\\|A^*\\|\\le\\|A\\|^2$]]: // $$\\begin{aligned}\\|T^*-T\\|&\\le\\|T^*-T_n^*\\|+\\|T_n^*-T_n\\|+\\|T_n-T\\|\\\\&=\\|(T-T_n)^*\\|+0+\\|T_n-T\\|=2\\|T_n-T\\|\\to0.\\end{aligned}$$",
+            "Hence $T^*=T$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2.2",
+      "rank": 25,
+      "stars": 2,
+      "title": "Normal ve üniter operatörler, izometri, öz değerler",
+      "why": "Hepsinin ortak numarası: normun karesini iç çarpım olarak yaz, operatörü karşı tarafa geçir.",
+      "src": "Kreyszig Teorem 3.10-6 · Problem #123, #124, #132",
+      "q": "Let $H$ be a complex Hilbert space.\n(a) If $T\\in B(H)$ is normal ($TT^*=T^*T$), show that $\\|Tx\\|=\\|T^*x\\|$ for all $x$; in particular $N(T)=N(T^*)$.\n(b) If $U,V\\in B(H)$ are unitary ($U$ bijective with $U^*=U^{-1}$), show that $\\|Ux\\|=\\|x\\|$ for all $x$, $\\|U\\|=1$ (for $H\\ne\\{0\\}$), $U^{-1}=U^*$ is unitary and $UV$ is unitary.\n(c) If $T\\in B(H)$ is isometric ($\\|Tx\\|=\\|x\\|$ for all $x$), show that $T^*T=I$.\n(d) Show that every eigenvalue of a self-adjoint operator is real and every eigenvalue of a unitary operator has modulus 1.",
+      "sk": "(a) $\\|Tx\\|^2=\\langle T^*Tx,x\\rangle$ ve $\\|T^*x\\|^2=\\langle TT^*x,x\\rangle$; normalde aynı. (b) $U^*U=I\\Rightarrow\\|Ux\\|^2=\\|x\\|^2$; tersin ve çarpımın üniter olduğu için $(T^*)^*=T$, $(ST)^*=T^*S^*$. (c) Polarizasyon: izometri iç çarpımı da korur; $\\langle T^*Tx,y\\rangle=\\langle x,y\\rangle$. İzometri üniter olmayabilir ($\\ell^2$'de sağa kaydırma: $TT^*\\ne I$). (d) $Tx=\\lambda x$, $x\\ne0$: $\\lambda\\|x\\|^2=\\langle Tx,x\\rangle$ reel; üniterde $\\|x\\|=|\\lambda|\\|x\\|$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$\\|Tx\\|^2=\\langle T^*Tx,x\\rangle$, $\\|T^*x\\|^2=\\langle TT^*x,x\\rangle$; normalde aynı.",
+          "s": [
+            "$\\|Tx\\|^2=\\langle Tx,Tx\\rangle=\\langle T^*Tx,x\\rangle=$ [[$\\langle TT^*x,x\\rangle$ ;; $\\langle T^*x,x\\rangle$ ;; $\\langle Tx,T^*x\\rangle$ ;; $\\langle T^2x,x\\rangle$ ## Normallik burada kullanılıyor: $T^*T=TT^*$.]] $=\\langle T^*x,T^*x\\rangle=\\|T^*x\\|^2$.",
+            "Hence $Tx=0$ iff $T^*x=0$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$U^*U=I\\Rightarrow\\|Ux\\|=\\|x\\|$; ters ve çarpım için $(T^*)^*=T$, $(ST)^*=T^*S^*$.",
+          "s": [
+            "$\\|Ux\\|^2=$ [[$\\langle U^*Ux,x\\rangle$ ;; $\\langle Ux,x\\rangle$ ;; $\\langle U^2x,x\\rangle$]] $=\\langle x,x\\rangle=\\|x\\|^2$, // so $U$ is isometric and $\\|U\\|=1$ when $H\\ne\\{0\\}$.",
+            "Next, $(U^{-1})^*=(U^*)^*=U=(U^{-1})^{-1}$, // so $U^{-1}=U^*$ is [[unitary ;; self-adjoint ;; the identity]].",
+            "Finally $(UV)^*=$ [[$V^*U^*$ ;; $U^*V^*$ ;; $V^{-1}U$ ## Sıra ters döner: $(UV)^*=V^*U^*=V^{-1}U^{-1}=(UV)^{-1}$.]] $=V^{-1}U^{-1}=(UV)^{-1}$, // so $UV$ is unitary."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "Polarizasyon: izometri iç çarpımı korur; $\\langle T^*Tx,y\\rangle=\\langle Tx,Ty\\rangle=\\langle x,y\\rangle$.",
+          "s": [
+            "By the [[polarization identity ;; parallelogram law ;; Cauchy–Schwarz inequality ;; Pythagorean theorem ## Polarizasyon özdeşliği iç çarpımı normlar cinsinden yazar; normu koruyan doğrusal $T$ iç çarpımı da korur.]] $\\langle x,y\\rangle=\\frac14\\sum_{k=0}^3i^k\\|x+i^ky\\|^2$ and the linearity of $T$, // an isometry preserves inner products: $\\langle Tx,Ty\\rangle=\\langle x,y\\rangle$.",
+            "Hence $\\langle T^*Tx,y\\rangle=\\langle Tx,Ty\\rangle=\\langle x,y\\rangle$ for all $y$, // so $T^*Tx=x$ for all $x$, i.e. [[$T^*T=I$ ;; $TT^*=I$ ;; $T^*=T$ ;; $T=I$ ## İzometri üniter olmak zorunda değil: $\\ell^2$'de sağa kaydırma için $T^*T=I$ ama $TT^*\\ne I$.]]."
+          ]
+        },
+        {
+          "label": "(d)",
+          "sk": "$Tx=\\lambda x$, $x\\ne0$: $\\lambda\\|x\\|^2=\\langle Tx,x\\rangle$ reel; üniterde $\\|x\\|=\\|Tx\\|=|\\lambda|\\|x\\|$.",
+          "s": [
+            "Let $Tx=\\lambda x$ with $x\\ne0$.",
+            "If $T=T^*$, then [[$\\lambda\\|x\\|^2$ ;; $\\lambda\\|x\\|$ ;; $|\\lambda|\\|x\\|^2$ ;; $\\lambda^2\\|x\\|^2$]] $=\\langle Tx,x\\rangle\\in\\mathbb{R}$, // so $\\lambda\\in\\mathbb{R}$.",
+            "If $T$ is unitary, then $\\|x\\|=\\|Tx\\|=|\\lambda|\\|x\\|$, // so [[$|\\lambda|=1$ ;; $\\lambda=1$ ;; $\\lambda\\in\\mathbb{R}$ ;; $|\\lambda|\\le1$]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.1",
+      "rank": 26,
+      "stars": 2,
+      "title": "Normu gerçekleyen fonksiyonel: $\\|f\\|=1$, $f(x_0)=\\|x_0\\|$",
+      "why": "Geçen yıl finalde soruldu (S3). Bölümdeki neredeyse her sorunun içinde kullanılıyor; ifadesini ezbere bil.",
+      "src": "Kreyszig Teorem 4.3-3 · Geçen yıl soruldu (final S3)",
+      "q": "Use the Hahn–Banach Extension Theorem to prove the following: if $X$ is a normed space and $0\\ne x_0\\in X$, then there is $f\\in X'$ such that $\\|f\\|=1$ and $f(x_0)=\\|x_0\\|$.",
+      "sk": "HB şablonu: (1) küçük alt uzay $Z=\\operatorname{span}\\{x_0\\}$, $g(\\alpha x_0)=\\alpha\\|x_0\\|$ (iyi tanımlı: $x_0\\ne0$). (2) $|g(\\alpha x_0)|=\\|\\alpha x_0\\|\\Rightarrow\\|g\\|=1$. (3) HB ile normu koruyarak genişlet: $f|_Z=g$, $\\|f\\|=1$, $f(x_0)=\\|x_0\\|$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Küçük alt uzay $Z=\\operatorname{span}\\{x_0\\}$, $g(\\alpha x_0)=\\alpha\\|x_0\\|$ (iyi tanımlı: $x_0\\ne0$).",
+          "s": [
+            "Let $Z=\\operatorname{span}\\{x_0\\}=\\{\\alpha x_0:\\alpha\\in\\mathbb{K}\\}$ // and define $g:Z\\to\\mathbb{K}$ by $g(\\alpha x_0)=$ [[$\\alpha\\|x_0\\|$ ;; $\\|\\alpha x_0\\|$ ;; $\\alpha$ ;; $|\\alpha|\\|x_0\\|$ ## $\\|\\alpha x_0\\|=|\\alpha|\\|x_0\\|$ doğrusal değil; $\\alpha\\|x_0\\|$ doğrusal ve $g(x_0)=\\|x_0\\|$.]].",
+            "Since [[$x_0\\ne0$ ;; $X$ is complete ;; $g$ is linear ;; $\\|x_0\\|=1$]], the representation $\\alpha x_0$ is unique, // so $g$ is well defined, and $g$ is clearly linear."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$|g(\\alpha x_0)|=|\\alpha|\\|x_0\\|=\\|\\alpha x_0\\|\\Rightarrow\\|g\\|=1$.",
+          "s": [
+            "Moreover $|g(\\alpha x_0)|=|\\alpha|\\|x_0\\|=\\|\\alpha x_0\\|$, // so $g$ is bounded with [[$\\|g\\|=1$ ;; $\\|g\\|=\\|x_0\\|$ ;; $\\|g\\|\\le\\|x_0\\|$ ;; $\\|g\\|=|\\alpha|$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "HB ile normu koruyarak genişlet: $f|_Z=g$, $\\|f\\|=\\|g\\|=1$, $f(x_0)=\\|x_0\\|$.",
+          "s": [
+            "By the [[Hahn–Banach theorem for normed spaces ;; Riesz representation theorem ;; uniform boundedness principle ;; open mapping theorem]] // there is $f\\in X'$ with $f|_Z=g$ and [[$\\|f\\|=\\|g\\|=1$ ;; $\\|f\\|\\ge\\|g\\|$ ;; $\\|f\\|=\\|x_0\\|$ ## HB genişlemesi normu korur: $\\|f\\|=\\|g\\|$.]].",
+            "Then $f(x_0)=g(x_0)=\\|x_0\\|$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.3",
+      "rank": 27,
+      "stars": 2,
+      "title": "$\\|x\\|=\\sup|f(x)|/\\|f\\|$ ve $N(T)={}^\\circ R(T')$",
+      "why": "HB'nin belki de en çok kullanılan sonucu: $X'$ noktaları ayırır. (b) ekstra kredi formatına çok uygun.",
+      "src": "Kreyszig Sonuç 4.3-4 · Problem #147",
+      "q": "(a) Let $X\\ne\\{0\\}$ be a normed space. Show that for every $x\\in X$, $$\\|x\\|=\\sup\\Big\\{\\frac{|f(x)|}{\\|f\\|}:\\ f\\in X',\\ f\\ne0\\Big\\}.$$ Deduce that if $f(x_0)=0$ for all $f\\in X'$, then $x_0=0$.\n(b) Let $T\\in B(X,Y)$ and let $T':Y'\\to X'$, $(T'g)(x)=g(Tx)$, be its adjoint. Show that $$N(T)=\\{x\\in X:\\ (T'g)(x)=0\\ \\text{ for all }g\\in Y'\\}.$$",
+      "sk": "(a) $\\le$ yönü: $|f(x)|\\le\\|f\\|\\|x\\|$. $\\ge$ yönü: supremumu gerçekleyen $f_0$ S3.1'den (Teorem 4.3-3): $\\|f_0\\|=1$, $f_0(x)=\\|x\\|$. Her $f$ için $f(x_0)=0$ ise supremum $0$, yani $x_0=0$. (b) Tanımı aç: $(T'g)(x)=g(Tx)$; her $g$ için $g(Tx)=0\\Rightarrow Tx=0$, (a)'nın ikinci kısmı $Y$'de.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$\\le$ yönü: $|f(x)|\\le\\|f\\|\\|x\\|$.",
+          "s": [
+            "If $x=0$ both sides are $0$.",
+            "Let $x\\ne0$. For every $f\\ne0$, $|f(x)|\\le$ [[$\\|f\\|\\|x\\|$ ;; $\\|f\\|$ ;; $\\|x\\|$ ;; $\\|f\\|+\\|x\\|$]], // so the supremum is [[$\\le\\|x\\|$ ;; $\\ge\\|x\\|$ ;; $=\\|x\\|$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\ge$ yönü: S3.1 (Teorem 4.3-3) ile $\\|f_0\\|=1$, $f_0(x)=\\|x\\|$.",
+          "s": [
+            "By [[Theorem 4.3-3 ;; Theorem 4.3-2 ;; the Riesz representation theorem ;; the uniform boundedness principle ## Teorem 4.3-3 = S3.1: $\\|f_0\\|=1$, $f_0(x)=\\|x\\|$. Teorem 4.3-2 normlu uzay HB'sinin kendisi.]] there is $f_0\\in X'$ with $\\|f_0\\|=1$ and $f_0(x)=\\|x\\|$, // so the supremum is $\\ge|f_0(x)|/\\|f_0\\|=\\|x\\|$.",
+            "Hence equality holds."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Her $f$ için $f(x_0)=0$ ise supremum $0$, yani $x_0=0$.",
+          "s": [
+            "If $f(x_0)=0$ for all $f\\in X'$, the supremum is $0$, // so [[$\\|x_0\\|=0$ ;; $f=0$ ;; $X'=\\{0\\}$]]."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$(T'g)(x)=g(Tx)$; her $g$ için $g(Tx)=0\\Rightarrow Tx=0$, (a) $Y$'de.",
+          "s": [
+            "If $Tx=0$, then $(T'g)(x)=$ [[$g(Tx)$ ;; $T(g(x))$ ;; $g(x)$ ;; $(Tg)(x)$]] $=0$ for all $g$.",
+            "Conversely, if $(T'g)(x)=g(Tx)=0$ for all $g\\in Y'$, // then $Tx=0$ by (a) applied in [[$Y$ ;; $X$ ;; $Y'$ ;; $X'$ ## $Tx\\in Y$ ve bütün $g\\in Y'$ onu sıfıra götürüyor: (a)'nın ikinci kısmı $Y$ uzayında.]], i.e. $x\\in N(T)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.4",
+      "rank": 28,
+      "stars": 2,
+      "title": "Banach adjoint: $\\|T'\\|=\\|T\\|$ ve cebirsel kurallar",
+      "why": "Ters yön HB gerektirir (hocanın sevdiği HB uygulamalarından). Banach adjoint'te eşlenik yok; hoca “neden fark var?” diye sorabilir.",
+      "src": "Kreyszig Teorem 4.5-2 ve 4.5'teki kurallar",
+      "q": "Let $X,Y$ be normed spaces and $T\\in B(X,Y)$. Define $T':Y'\\to X'$ by $(T'g)(x)=g(Tx)$. Show that $T'$ is a bounded linear operator with $\\|T'\\|=\\|T\\|$. Show also that $(\\alpha S+\\beta T)'=\\alpha S'+\\beta T'$ for $S,T\\in B(X,Y)$, and $(ST)'=T'S'$ for $T\\in B(X,Y)$, $S\\in B(Y,Z)$.",
+      "sk": "$T'g=g\\circ T\\in X'$, $\\|T'g\\|\\le\\|T\\|\\|g\\|\\Rightarrow\\|T'\\|\\le\\|T\\|$. Ters yön HB: $Y$'de Teorem 4.3-3 ile $\\|g_0\\|=1$, $g_0(Tx_0)=\\|Tx_0\\|$; $\\|Tx_0\\|=(T'g_0)(x_0)\\le\\|T'\\|\\|x_0\\|$. Kurallar tanımdan; eşlenik yok: $(\\alpha T)'=\\alpha T'$ (Hilbert'te $(\\alpha T)^*=\\overline{\\alpha}T^*$, çünkü Riesz eşlemeleri eşlenik-lineer).",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$T'g=g\\circ T\\in X'$, $\\|T'g\\|\\le\\|T\\|\\|g\\|$; $T'$ doğrusal $\\Rightarrow\\|T'\\|\\le\\|T\\|$.",
+          "s": [
+            "For $g\\in Y'$, $T'g=$ [[$g\\circ T$ ;; $T\\circ g$ ;; $g\\circ T^{-1}$ ;; $g$]] is linear and $|(T'g)(x)|=|g(Tx)|\\le\\|g\\|\\|T\\|\\|x\\|$, // so $T'g\\in X'$ and $\\|T'g\\|\\le\\|T\\|\\|g\\|$.",
+            "$T'$ is linear: $(T'(\\alpha g_1+\\beta g_2))(x)=\\alpha g_1(Tx)+\\beta g_2(Tx)$.",
+            "Hence $T'$ is bounded and [[$\\|T'\\|\\le\\|T\\|$ ;; $\\|T'\\|\\ge\\|T\\|$ ;; $\\|T'\\|=\\|T\\|$ ## Bu adım yalnızca üst sınırı verir; ters eşitsizlik HB ister.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Ters yön HB: $Y$'de Teorem 4.3-3 ile $\\|g_0\\|=1$, $g_0(Tx_0)=\\|Tx_0\\|$.",
+          "s": [
+            "Conversely, let $x_0\\in X$ with $Tx_0\\ne0$.",
+            "By Theorem 4.3-3 (in [[$Y$ ;; $X$ ;; $X'$ ;; $Y'$ ## Normu gerçeklenecek vektör $Tx_0\\in Y$; fonksiyonel $Y'$'den gelir.]]) there is $g_0\\in Y'$ with $\\|g_0\\|=1$ and $g_0(Tx_0)=$ [[$\\|Tx_0\\|$ ;; $\\|x_0\\|$ ;; $1$ ;; $\\|T\\|$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\|Tx_0\\|=g_0(Tx_0)=(T'g_0)(x_0)\\le\\|T'\\|\\|x_0\\|\\Rightarrow\\|T\\|\\le\\|T'\\|$.",
+          "s": [
+            "Then $$\\|Tx_0\\|=g_0(Tx_0)=(T'g_0)(x_0)\\le\\|T'g_0\\|\\|x_0\\|\\le\\|T'\\|\\|x_0\\|.$$",
+            "This also holds trivially if $Tx_0=0$, // so [[$\\|T\\|\\le\\|T'\\|$ ;; $\\|T'\\|\\le\\|T\\|$ ;; $\\|T\\|\\le\\|T'\\|^2$]]. Thus $\\|T'\\|=\\|T\\|$."
+          ]
+        },
+        {
+          "label": "Rules:",
+          "sk": "Kurallar tanımdan: $(\\alpha S+\\beta T)'=\\alpha S'+\\beta T'$ (eşlenik yok), $(ST)'=T'S'$.",
+          "s": [
+            "$((\\alpha S+\\beta T)'g)(x)=g(\\alpha Sx+\\beta Tx)=$ [[$\\alpha(S'g)(x)+\\beta(T'g)(x)$ ;; $\\overline{\\alpha}(S'g)(x)+\\overline{\\beta}(T'g)(x)$ ;; $\\alpha(T'g)(x)+\\beta(S'g)(x)$ ## Banach adjoint'te eşlenik yok, çünkü $g$ doğrusal. Hilbert adjoint'te $(\\alpha T)^*=\\overline{\\alpha}T^*$.]], // and for $h\\in$ [[$Z'$ ;; $Y'$ ;; $X'$ ;; $Z$ ## $ST:X\\to Z$, dolayısıyla $(ST)':Z'\\to X'$.]], $((ST)'h)(x)=h(STx)=(S'h)(Tx)=(T'(S'h))(x)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4.3",
+      "rank": 29,
+      "stars": 2,
+      "title": "Sınırlı ters teoremi: denk normlar; $\\|Tx\\|\\ge\\delta\\|x\\|$",
+      "why": "Sınırlı ters teoreminin en klasik uygulaması. İki uzayın da Banach olması şart: hoca “nerede kullandın?” diye sorarsa cevap bu.",
+      "src": "Kreyszig 4.12 · Problem #65",
+      "q": "(a) Let $X$ be a vector space which is a Banach space with respect to each of the norms $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_2$. Suppose there is $c>0$ such that $\\|x\\|_2\\le c\\|x\\|_1$ for all $x$. Show that the two norms are equivalent.\n(b) Let $X$ be a Banach space, $Y$ a normed space and $T\\in B(X,Y)$ such that $\\|Tx\\|\\ge\\delta\\|x\\|$ for all $x$, for some $\\delta>0$. Show that $T^{-1}:R(T)\\to X$ exists and is bounded, and that $R(T)$ is closed in $Y$.",
+      "sk": "(a) Özdeşlik $I:(X,\\|\\cdot\\|_1)\\to(X,\\|\\cdot\\|_2)$: doğrusal, bijektif, verilen eşitsizlikle sınırlı. İki uzay Banach $\\Rightarrow$ sınırlı ters teoremi: $I^{-1}$ sınırlı, diğer yöndeki eşitsizlik. (b) Open Mapping gerekmez. Alttan sınır hem birebirliği hem $T^{-1}$'in sınırlılığını verir. $R(T)$ kapalı: ön görüntüler alttan sınır sayesinde Cauchy, $X$ tam, $T$ sürekli. ($X$ Banach değilse $R(T)$ kapalı olmayabilir.)",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$I:(X,\\|\\cdot\\|_1)\\to(X,\\|\\cdot\\|_2)$ doğrusal, bijektif, sınırlı; iki uzay Banach $\\Rightarrow I^{-1}$ sınırlı.",
+          "s": [
+            "Let $I:(X,\\|\\cdot\\|_1)\\to(X,\\|\\cdot\\|_2)$, $Ix=x$.",
+            "Then $I$ is linear and bijective, and $\\|Ix\\|_2\\le c\\|x\\|_1$, // so $I$ is [[bounded ;; an isometry ;; open ;; compact]].",
+            "Both spaces are [[Banach ;; normed ;; Hilbert ;; separable ## Sınırlı ters teoremi iki uzayın da tam olmasını ister; “nerede kullandın?” sorusunun cevabı burası.]], so by the bounded inverse theorem (open mapping theorem) $I^{-1}$ is bounded: // there is $c'>0$ with $\\|x\\|_1\\le c'\\|x\\|_2$.",
+            "Hence $\\frac1{c'}\\|x\\|_1\\le\\|x\\|_2\\le c\\|x\\|_1$, // and the norms are equivalent."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Alttan sınır: $Tx=0\\Rightarrow x=0$; $\\|T^{-1}y\\|\\le\\delta^{-1}\\|y\\|$.",
+          "s": [
+            "If $Tx=0$, then $\\delta\\|x\\|\\le0$, so $x=0$; // thus $T$ is [[injective ;; surjective ;; bijective ;; closed]] and $T^{-1}:R(T)\\to X$ exists.",
+            "For $y=Tx\\in R(T)$, $\\|T^{-1}y\\|=\\|x\\|\\le$ [[$\\delta^{-1}\\|Tx\\|$ ;; $\\delta\\|Tx\\|$ ;; $\\|T\\|\\|x\\|$ ;; $\\delta^{-1}\\|x\\|$]] $=\\delta^{-1}\\|y\\|$, // so $T^{-1}$ is bounded."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$R(T)$ kapalı: $\\|x_n-x_m\\|\\le\\delta^{-1}\\|y_n-y_m\\|$ Cauchy, $X$ Banach, $T$ sürekli.",
+          "s": [
+            "Let $y_n=Tx_n\\in R(T)$ with $y_n\\to y$.",
+            "Then $\\|x_n-x_m\\|\\le\\delta^{-1}\\|y_n-y_m\\|$, // so $(x_n)$ is Cauchy and $x_n\\to x\\in X$ since [[$X$ is Banach ;; $Y$ is Banach ;; $T$ is bounded ;; $R(T)$ is closed ## Ön görüntülerin limiti $X$'te alınıyor: $X$'in tamlığı. $R(T)$'nin kapalılığı ise ispatlanan şey.]].",
+            "By [[continuity of $T$ ;; closedness of $R(T)$ ;; completeness of $Y$]], $y=\\lim_nTx_n=Tx\\in R(T)$. // So $R(T)$ is closed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4.4",
+      "rank": 30,
+      "stars": 2,
+      "title": "Hellinger–Toeplitz: simetrik operatör sınırlıdır",
+      "why": "Sınırlılık varsayılmıyor; simetri ve tüm $H$'de tanımlı olmak yetiyor. İki yol var (Closed Graph, UBP); ikisini de bil.",
+      "src": "Problem #150, #275",
+      "q": "Let $H$ be a Hilbert space and $T:H\\to H$ a linear operator (defined on all of $H$) such that $\\langle Tx,y\\rangle=\\langle x,Ty\\rangle$ for all $x,y\\in H$. Show that $T$ is bounded.",
+      "sk": "Closed Graph ile (kısa): $T$ kapalı. $x_n\\to x$, $Tx_n\\to y$ ise her $z$ için iç çarpımın sürekliliği ve simetriyle $\\langle y,z\\rangle=\\langle x,Tz\\rangle=\\langle Tx,z\\rangle$, yani $y=Tx$. $D(T)=H$ kapalı ve $H$ Banach $\\Rightarrow T$ sınırlı. UBP ile: çelişkiyle $\\|x_n\\|\\le1$, $\\|Tx_n\\|\\to\\infty$; $f_n(y)=\\langle Ty,x_n\\rangle$ noktasal sınırlı ($|f_n(y)|\\le\\|Ty\\|$) ve $\\|f_n\\|=\\|Tx_n\\|$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$T$ kapalı: $x_n\\to x$, $Tx_n\\to y$; iç çarpımın sürekliliği ve simetri $\\Rightarrow\\langle y,z\\rangle=\\langle Tx,z\\rangle$.",
+          "s": [
+            "We show that $T$ is [[closed ;; bounded ;; self-adjoint ;; continuous ## Closed Graph ile sınırlılığa varmak için önce kapalılık gösterilir.]].",
+            "Let $x_n\\to x$ and $Tx_n\\to y$.",
+            "For every $z\\in H$, by [[continuity of the inner product ;; the Cauchy–Schwarz inequality ;; boundedness of $T$ ;; completeness of $H$ ## $T$'nin sınırlılığı ispatlanan şey; kullanılamaz. Limit iç çarpımın sürekliliğiyle içeri girer.]], $$\\langle y,z\\rangle=\\lim_n\\langle Tx_n,z\\rangle=\\lim_n\\langle x_n,Tz\\rangle=\\langle x,Tz\\rangle=\\langle Tx,z\\rangle.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\langle y-Tx,z\\rangle=0$, $z=y-Tx$ al $\\Rightarrow y=Tx$; $D(T)=H$ kapalı, $H$ Banach $\\Rightarrow$ Closed Graph.",
+          "s": [
+            "Hence $\\langle y-Tx,z\\rangle=0$ for all $z$; // taking [[$z=y-Tx$ ;; $z=y$ ;; $z=Tx$ ;; $z=x$]] gives $y=Tx$.",
+            "So $T$ is closed.",
+            "Since [[$D(T)=H$ is closed ;; $T$ is symmetric ;; $T$ is injective ;; $R(T)$ is closed]] and $H$ is a Banach space, // the [[closed graph theorem ;; open mapping theorem ;; uniform boundedness principle ;; Hahn–Banach theorem]] implies that $T$ is bounded."
+          ]
+        },
+        {
+          "label": "(Alternative via UBP.)",
+          "sk": "UBP ile: $\\|x_n\\|\\le1$, $\\|Tx_n\\|\\to\\infty$; $f_n(y)=\\langle Ty,x_n\\rangle$, $|f_n(y)|\\le\\|Ty\\|$, $\\|f_n\\|=\\|Tx_n\\|$: çelişki.",
+          "s": [
+            "If $T$ were unbounded, choose $x_n$ with $\\|x_n\\|\\le1$ and $\\|Tx_n\\|\\to\\infty$, // and let $f_n(y)=\\langle y,Tx_n\\rangle=$ [[$\\langle Ty,x_n\\rangle$ ;; $\\langle y,x_n\\rangle$ ;; $\\langle Tx_n,y\\rangle$ ;; $\\langle x_n,Ty\\rangle$ ## Simetri: $\\langle y,Tx_n\\rangle=\\langle Ty,x_n\\rangle$; böylece $|f_n(y)|\\le\\|Ty\\|\\|x_n\\|\\le\\|Ty\\|$.]].",
+            "Then $f_n\\in H'$ with $\\|f_n\\|=\\|Tx_n\\|$, // and $|f_n(y)|\\le$ [[$\\|Ty\\|$ ;; $\\|y\\|$ ;; $\\|T\\|\\|y\\|$ ;; $\\|Tx_n\\|\\|y\\|$ ## $\\|T\\|$ sonsuz olabilir; $n$'den bağımsız noktasal sınır simetriden gelir: $|\\langle Ty,x_n\\rangle|\\le\\|Ty\\|$.]] for every $y$.",
+            "Since $H$ is Banach, the UBP gives $\\sup_n\\|f_n\\|<\\infty$, // a contradiction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5.3",
+      "rank": 31,
+      "stars": 2,
+      "title": "$T_nx_n\\to Tx$",
+      "why": "Geçen yılki S5'in doğal devamı. UBP olmadan $\\|T_n\\|$ büyüyebilir ve birinci terim kontrol edilemez.",
+      "src": "Problem #151",
+      "q": "Let $X$ be a Banach space, $Y$ a normed space and $T_n\\in B(X,Y)$ with $T_nx\\to Tx$ for every $x\\in X$. Show that if $x_n\\to x$ in $X$, then $T_nx_n\\to Tx$.",
+      "sk": "Farkı ikiye böl: $T_n(x_n-x)+(T_nx-Tx)$. İkinci terim hipotezden sıfıra gider. Birincisi için $\\|T_n\\|$'lerin **düzgün** sınırlı olması gerekir: UBP ($(T_nx)$ yakınsak, $X$ Banach) $\\Rightarrow M=\\sup_n\\|T_n\\|<\\infty$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "UBP: $(T_nx)$ yakınsak, $X$ Banach $\\Rightarrow M=\\sup_n\\|T_n\\|<\\infty$.",
+          "s": [
+            "Since $(T_nx)$ converges for each $x$ and [[$X$ is Banach ;; $Y$ is Banach ;; $x_n\\to x$ ;; each $T_n$ is bounded]], // the Uniform Boundedness Principle gives $M:=\\sup_n\\|T_n\\|<\\infty$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Farkı ikiye böl: $\\|T_n(x_n-x)\\|+\\|T_nx-Tx\\|\\le M\\|x_n-x\\|+\\|T_nx-Tx\\|\\to0$.",
+          "s": [
+            "Then $$\\|T_nx_n-Tx\\|\\le\\|T_n(x_n-x)\\|+\\|T_nx-Tx\\|\\le M\\|x_n-x\\|+\\|T_nx-Tx\\|\\to0.$$",
+            "Hence [[$T_nx_n\\to Tx$ ;; $T_n\\to T$ in norm ;; $\\|T_n\\|\\to\\|T\\|$ ;; $T_nx_n\\to Tx_n$]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6.1",
+      "rank": 32,
+      "stars": 2,
+      "title": "Schauder bazı $\\Rightarrow$ total (ve ayrılabilir)",
+      "why": "Geçen yıl finalde soruldu (S4). Tamamen tanım açma sorusu; puanın çoğu tanımları doğru yazmaktan geliyor.",
+      "src": "Kreyszig 2.3 (Schauder bazı), 3.6 (total küme) · Geçen yıl soruldu (final S4)",
+      "q": "Show that if a normed space $X$ has a Schauder basis, then its elements form a total subset of $X$.",
+      "sk": "Tanımlar: $(e_n)$ Schauder bazı — her $x$ tek türlü $x=\\sum_{n=1}^\\infty\\alpha_ne_n$, yani $\\|x-\\sum_{k=1}^n\\alpha_ke_k\\|\\to0$; $M$ total — $\\overline{\\operatorname{span}M}=X$. Kısmi toplamlar $\\operatorname{span}\\{e_k\\}$'nın içinde ve $x$'e yakınsıyor $\\Rightarrow x$ kapanışta. Ayrılabilirlik: rasyonel katsayılı sonlu kombinasyonlar sayılabilir ve yoğun (kompleks uzayda $\\mathbb{Q}+i\\mathbb{Q}$).",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Schauder bazı: $x=\\sum\\alpha_ke_k$, yani kısmi toplamlar $s_n\\to x$ (normda).",
+          "s": [
+            "Let $(e_n)$ be a Schauder basis of $X$ and $M=\\{e_n:n\\in\\mathbb{N}\\}$.",
+            "Let $x\\in X$. Then $x=\\sum_{k=1}^\\infty\\alpha_ke_k$, // i.e. the partial sums $s_n=\\sum_{k=1}^n\\alpha_ke_k$ satisfy [[$\\|x-s_n\\|\\to0$ ;; $s_n\\rightharpoonup x$ ;; $\\sum_k|\\alpha_k|<\\infty$ ;; $\\|s_n\\|\\le\\|x\\|$ ## Schauder bazında seri normda yakınsar.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Total: $s_n\\in\\operatorname{span}M\\Rightarrow x\\in\\overline{\\operatorname{span}M}$, yani $\\overline{\\operatorname{span}M}=X$.",
+          "s": [
+            "Each $s_n$ belongs to [[$\\operatorname{span}M$ ;; $M$ ;; $M^\\perp$ ;; $\\{x\\}$]], // so $x\\in\\overline{\\operatorname{span}M}$.",
+            "Since $x$ was arbitrary, [[$\\overline{\\operatorname{span}M}=X$ ;; $\\operatorname{span}M=X$ ;; $\\overline{M}=X$ ;; $M^\\perp=X$ ## Total: $\\operatorname{span}M$ yoğun, yani kapanışı $X$; $\\operatorname{span}M$'nin kendisi $X$ olmak zorunda değil.]], // i.e. $M$ is total."
+          ]
+        },
+        {
+          "label": "(Separability.)",
+          "sk": "Ayrılabilir: $\\beta_k\\in\\mathbb{Q}$ ($\\mathbb{Q}+i\\mathbb{Q}$) ile $\\|x-\\sum_{k\\le n}\\beta_ke_k\\|<\\varepsilon$; bu kombinasyonlar sayılabilir.",
+          "s": [
+            "Given $x$ and $\\varepsilon>0$, choose $n$ with $\\|x-s_n\\|<\\varepsilon/2$ // and $\\beta_k\\in\\mathbb{Q}$ (or [[$\\mathbb{Q}+i\\mathbb{Q}$ ;; $\\mathbb{C}$ ;; $i\\mathbb{Q}$ ;; $\\mathbb{R}$ ## Katsayılar sayılabilir bir kümeden seçilmeli; kompleks durumda reel ve sanal kısmı rasyonel.]] in the complex case) with $\\sum_{k\\le n}|\\alpha_k-\\beta_k|\\,\\|e_k\\|<\\varepsilon/2$.",
+            "Then $\\|x-\\sum_{k\\le n}\\beta_ke_k\\|<\\varepsilon$.",
+            "The set of such rational combinations is [[countable ;; finite ;; closed ;; complete]], // so $X$ is separable."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.2",
+      "rank": 33,
+      "stars": 1,
+      "title": "Normlu uzay HB'sini genel HB'den türetmek",
+      "why": "Doğru $p$'yi seçmek yeterli: $p(x)=\\|f\\|_Z\\|x\\|$.",
+      "src": "Kreyszig Teorem 4.3-1 $\\Rightarrow$ 4.3-2",
+      "q": "Let $X$ be a normed space, $Z\\subseteq X$ a subspace and $f$ a bounded linear functional on $Z$. Using the generalized Hahn–Banach theorem, show that $f$ has an extension $\\tilde f\\in X'$ with $\\|\\tilde f\\|=\\|f\\|_Z$.\n*(Generalized Hahn–Banach: if $p:X\\to\\mathbb{R}$ satisfies $p(x+y)\\le p(x)+p(y)$ and $p(\\alpha x)=|\\alpha|p(x)$, and $f$ is linear on $Z$ with $|f(x)|\\le p(x)$ on $Z$, then $f$ has a linear extension $\\tilde f$ to $X$ with $|\\tilde f(x)|\\le p(x)$ for all $x\\in X$.)*",
+      "sk": "Genel HB, bir $p$ tarafından “kontrol edilen” fonksiyonelleri genişletir. Doğru $p$: $p(x)=\\|f\\|_Z\\|x\\|$; alt-toplamsal (üçgen eşitsizliği), $p(\\alpha x)=|\\alpha|p(x)$, $Z$'de $|f|\\le p$ tam olarak “$f$ sınırlı”. Genişlemenin normu $p$ yüzünden $\\le\\|f\\|_Z$; genişleme olduğu için de $\\ge\\|f\\|_Z$ (daha büyük kümede supremum).",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$p(x)=\\|f\\|_Z\\|x\\|$: alt-toplamsal, $p(\\alpha x)=|\\alpha|p(x)$, $Z$'de $|f|\\le p$.",
+          "s": [
+            "If $Z=\\{0\\}$, take $\\tilde f=0$.",
+            "Otherwise let $p(x)=$ [[$\\|f\\|_Z\\|x\\|$ ;; $\\|x\\|$ ;; $|f(x)|$ ;; $\\|f\\|_Z+\\|x\\|$ ## $|f(x)|$ yalnızca $Z$'de tanımlı; $p$ bütün $X$'te tanımlı olmalı. $\\|f\\|_Z\\|x\\|$ tam olarak “$f$ sınırlı” koşulunu verir.]] for $x\\in X$.",
+            "Then $p(x+y)\\le\\|f\\|_Z(\\|x\\|+\\|y\\|)=p(x)+p(y)$ and $p(\\alpha x)=|\\alpha|p(x)$, // and for [[$x\\in Z$ ;; $x\\in X$ ;; $x\\in X\\setminus Z$ ## $f$ yalnızca $Z$'de tanımlı.]] we have $|f(x)|\\le\\|f\\|_Z\\|x\\|=p(x)$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Genel HB $\\Rightarrow|\\tilde f(x)|\\le\\|f\\|_Z\\|x\\|$, yani $\\tilde f\\in X'$ ve $\\|\\tilde f\\|\\le\\|f\\|_Z$.",
+          "s": [
+            "By the [[generalized Hahn–Banach theorem ;; Hahn–Banach theorem for normed spaces ;; Riesz representation theorem ## Normlu uzay versiyonu tam olarak ispatlanan şey; burada kullanılamaz.]] // there is a linear extension $\\tilde f$ of $f$ with $|\\tilde f(x)|\\le\\|f\\|_Z\\|x\\|$ for all $x\\in X$.",
+            "Hence $\\tilde f\\in X'$ and [[$\\|\\tilde f\\|\\le\\|f\\|_Z$ ;; $\\|\\tilde f\\|\\ge\\|f\\|_Z$ ;; $\\|\\tilde f\\|=\\|f\\|_Z$ ## Bu adım yalnızca üst sınırı verir; eşitlik bir sonraki adımda.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Genişleme: daha büyük kümede supremum $\\Rightarrow\\|\\tilde f\\|\\ge\\|f\\|_Z$.",
+          "s": [
+            "Since $\\tilde f$ [[extends $f$ ;; is bounded ;; is linear ;; is dominated by $p$]], // $$\\|\\tilde f\\|=\\sup_{x\\in X,\\,x\\ne0}\\frac{|\\tilde f(x)|}{\\|x\\|}\\ge\\sup_{x\\in Z,\\,x\\ne0}\\frac{|f(x)|}{\\|x\\|}=\\|f\\|_Z.$$",
+            "Therefore $\\|\\tilde f\\|=\\|f\\|_Z$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.5",
+      "rank": 34,
+      "stars": 1,
+      "title": "Kapalı alt uzayı sıfırlayan fonksiyonel",
+      "why": "“$X'$ ayrılabilir $\\Rightarrow X$ ayrılabilir” (Teorem 4.6-8) ispatının ana adımı.",
+      "src": "Kreyszig Lemma 4.6-7 · Problem #165(a)",
+      "q": "Let $Y$ be a proper closed subspace of a normed space $X$, let $x_0\\in X\\setminus Y$ and $\\delta=\\inf_{y\\in Y}\\|y-x_0\\|$. Show that there is $f\\in X'$ with $\\|f\\|=1$, $f(y)=0$ for all $y\\in Y$, and $f(x_0)=\\delta$.",
+      "sk": "$Y$ kapalı, $x_0\\notin Y\\Rightarrow\\delta>0$. HB şablonu: $Z=Y+\\operatorname{span}\\{x_0\\}$'da her eleman tek türlü $y+\\alpha x_0$; $g(y+\\alpha x_0)=\\alpha\\delta$. Norm: $\\alpha\\ne0$ iken $\\|y+\\alpha x_0\\|=|\\alpha|\\|x_0-(-y/\\alpha)\\|\\ge|\\alpha|\\delta\\Rightarrow\\|g\\|\\le1$; $\\delta$'yı yaklaşık gerçekleyen $y_n$ ile $\\|g\\|=1$. Sonra HB ile genişlet.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$Y$ kapalı, $x_0\\notin Y\\Rightarrow\\delta>0$; $Z=Y+\\operatorname{span}\\{x_0\\}$, $g(y+\\alpha x_0)=\\alpha\\delta$.",
+          "s": [
+            "Since $Y$ is [[closed ;; proper ;; a subspace ;; nonempty ## $\\delta=0$ olsaydı $Y$'de $x_0$'a yakınsayan bir dizi olurdu; $Y$ kapalı olduğu için $x_0\\in Y$ çıkardı.]] and $x_0\\notin Y$, $\\delta>0$.",
+            "Let $Z=\\{y+\\alpha x_0:\\ y\\in Y,\\ \\alpha\\in\\mathbb{K}\\}$; // since [[$x_0\\notin Y$ ;; $Y$ is closed ;; $\\delta>0$ ;; $x_0\\ne0$]], each element of $Z$ has a unique such representation.",
+            "Define $g(y+\\alpha x_0)=$ [[$\\alpha\\delta$ ;; $\\alpha$ ;; $\\delta$ ;; $\\alpha\\|x_0\\|$]]. // Then $g$ is linear on $Z$, $g=0$ on $Y$ and $g(x_0)=\\delta$."
+          ]
+        },
+        {
+          "label": "Bound:",
+          "sk": "Norm: $\\alpha\\ne0$ iken $-y/\\alpha\\in Y$, $|\\alpha|\\delta\\le\\|y+\\alpha x_0\\|\\Rightarrow\\|g\\|\\le1$.",
+          "s": [
+            "if $\\alpha=0$, $|g(y)|=0$.",
+            "If $\\alpha\\ne0$, since [[$-y/\\alpha\\in Y$ ;; $\\alpha x_0\\in Y$ ;; $\\delta\\le\\|x_0\\|$ ;; $\\|y\\|\\le|\\alpha|\\delta$ ## $\\delta$ infimumu $Y$'nin elemanları üzerinden alınıyor: $\\|x_0-(-y/\\alpha)\\|\\ge\\delta$.]], $$|g(y+\\alpha x_0)|=|\\alpha|\\delta\\le|\\alpha|\\,\\|x_0-(-y/\\alpha)\\|=\\|y+\\alpha x_0\\|.$$",
+            "So $\\|g\\|\\le1$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\delta$'yı yaklaşık gerçekleyen $y_n$: $\\|g\\|\\ge\\delta/\\|x_0-y_n\\|\\to1$.",
+          "s": [
+            "Choose $y_n\\in Y$ with $\\|x_0-y_n\\|\\to$ [[$\\delta$ ;; $0$ ;; $1$ ;; $\\|x_0\\|$]]; // then $g(x_0-y_n)=\\delta$, so $\\|g\\|\\ge\\delta/\\|x_0-y_n\\|\\to1$.",
+            "Hence $\\|g\\|=1$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "HB ile genişlet: $f\\in X'$, $\\|f\\|=\\|g\\|=1$.",
+          "s": [
+            "By the Hahn–Banach theorem, $g$ extends to $f\\in X'$ with [[$\\|f\\|=1$ ;; $\\|f\\|=\\delta$ ;; $\\|f\\|\\le\\delta$ ;; $\\|f\\|=\\|x_0\\|$ ## HB normu korur: $\\|f\\|=\\|g\\|=1$.]], // and $f$ has the required properties."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.6",
+      "rank": 35,
+      "stars": 1,
+      "title": "Çift adjoint: $T''\\circ C=C\\circ T$",
+      "why": "Geçen yıl finalde soruldu (Ekstra 2). Refleksifliğin gerekmediğini bir cümleyle belirtmek iyi izlenim bırakır.",
+      "src": "Problem #166 · Geçen yıl soruldu (final Ekstra 2)",
+      "q": "Let $X$ be a reflexive space and let $C:X\\to X''$ be the canonical embedding. Show that given a bounded linear map $T:X\\to X$, its double adjoint map $T'':X''\\to X''$ satisfies $T''\\circ C=C\\circ T$.",
+      "sk": "Sadece tanımları sırayla aç: $(Cx)(f)=f(x)$, $T'f=f\\circ T$, $T''g=g\\circ T'$. İki operatörün eşitliği için her $x$'teki değerleri karşılaştır; bu değerler $X''$'te olduğundan karşılaştırmayı her $f\\in X'$ üzerinde yap. Dikkat: özdeşlik refleksiflik olmadan da doğru; refleksiflik $C$'yi örten yapar, böylece $T''=CTC^{-1}$.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Tanımlar: $(Cx)(f)=f(x)$, $T'f=f\\circ T$, $T''g=g\\circ T'$.",
+          "s": [
+            "Recall $(Cx)(f)=f(x)$, $T'f=f\\circ T$ for $f\\in X'$, // and $T''g=$ [[$g\\circ T'$ ;; $T'\\circ g$ ;; $g\\circ T$ ;; $g\\circ C$ ## $T''=(T')'$: $T'$'nün adjoint'i, yani $g\\in X''$ için $g\\circ T'$.]] for $g\\in X''$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Her $x\\in X$ ve her $f\\in X'$ için: $(T''(Cx))(f)=(Cx)(T'f)=(T'f)(x)=f(Tx)=(C(Tx))(f)$.",
+          "s": [
+            "For $x\\in X$ and [[$f\\in X'$ ;; $f\\in X''$ ;; $g\\in X''$ ;; $f\\in X$ ## $T''(Cx)$ ve $C(Tx)$ $X''$'ün elemanları; eşitliklerini her $f\\in X'$ üzerinde kontrol ederiz.]]: $$\\big(T''(Cx)\\big)(f)=(Cx)(T'f)=(T'f)(x)=f(Tx)=\\big(C(Tx)\\big)(f).$$",
+            "Hence $T''(Cx)=C(Tx)$ for every $x\\in X$, // i.e. $T''\\circ C=C\\circ T$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Refleksiflik gerekmez; refleksif olunca $C$ örten (izometrik izomorfizm), $T''=CTC^{-1}$.",
+          "s": [
+            "(Reflexivity is [[not needed ;; essential ;; used only in the last step]] for this identity.",
+            "Since $X$ is reflexive, $C$ is an isometric isomorphism of $X$ onto $X''$, // so $T''=$ [[$C\\,T\\,C^{-1}$ ;; $C^{-1}\\,T\\,C$ ;; $C\\,T$ ;; $T\\,C^{-1}$ ## $T''\\circ C=C\\circ T$'yi sağdan $C^{-1}$ ile bileştir: $T''=CTC^{-1}$.]]; that is, $T''$ can be identified with $T$.)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3.7",
+      "rank": 36,
+      "stars": 1,
+      "title": "Kanonik gömme, refleksif $\\Rightarrow$ norm alınır, $C(X)$ kapalı",
+      "why": "(b) güzel bir “iki katlı” HB uygulaması; (c) her refleksif uzayın Banach olduğunu verir.",
+      "src": "Kreyszig Lemma 4.6-1 · Problem #168, #82",
+      "q": "Let $C:X\\to X''$ be the canonical embedding, $(Cx)(f)=f(x)$.\n(a) Show that $C$ is linear and $\\|Cx\\|=\\|x\\|$ for all $x\\in X$.\n(b) Show that if $X\\ne\\{0\\}$ is reflexive, then for every $f\\in X'$ there is $x\\in X$ with $\\|x\\|=1$ and $f(x)=\\|f\\|$.\n(c) Show that $C(X)$ is closed in $X''$ if and only if $X$ is a Banach space. Deduce that every reflexive space is a Banach space.",
+      "sk": "(a) $\\|Cx\\|=\\sup_{f\\ne0}|f(x)|/\\|f\\|$ ve bu, S3.3(a)'ya göre tam olarak $\\|x\\|$. (b) Teorem 4.3-3'ü $X$ yerine $X'$ normlu uzayına, $x_0$ yerine $f$'ye uygula: $\\|g\\|=1$, $g(f)=\\|f\\|$ olan $g\\in X''$; refleksiflikten $g=Cx$. (Tersi James Teoremi; ispatı istenmez.) (c) $X''$ dual uzay, hep Banach. $C$ izometri: tamlık iki yönde taşınır; tam alt küme kapalı, tam uzayın kapalı alt kümesi tam.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "$C$ doğrusal; $\\|Cx\\|=\\sup_{f\\ne0}|f(x)|/\\|f\\|=\\|x\\|$ (S3.3(a)).",
+          "s": [
+            "$C(\\alpha x+\\beta y)(f)=f(\\alpha x+\\beta y)=\\alpha(Cx)(f)+\\beta(Cy)(f)$, // so $C$ is linear.",
+            "$Cx$ is linear in $f$ and $|(Cx)(f)|\\le\\|f\\|\\|x\\|$, // so $Cx\\in$ [[$X''$ ;; $X'$ ;; $X$ ;; $B(X,X')$]].",
+            "By [[Corollary 4.3-4 ;; Theorem 4.3-2 ;; Lemma 4.6-7 ;; the uniform boundedness principle ## Sonuç 4.3-4 = S3.3(a): $\\|x\\|=\\sup_{f\\ne0}|f(x)|/\\|f\\|$.]], $\\|Cx\\|=\\sup_{f\\ne0}|f(x)|/\\|f\\|=\\|x\\|$."
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "Teorem 4.3-3'ü $X'$ normlu uzayına ve $f$'ye uygula: $g\\in X''$, $\\|g\\|=1$, $g(f)=\\|f\\|$; refleksiflikten $g=Cx$.",
+          "s": [
+            "If $f=0$, take any $x$ with $\\|x\\|=1$.",
+            "If $f\\ne0$, apply Theorem 4.3-3 to the normed space [[$X'$ ;; $X$ ;; $X''$]] and the element $f$: // there is $g\\in X''$ with $\\|g\\|=1$ and $g(f)=\\|f\\|$.",
+            "By [[reflexivity ;; Hahn–Banach ;; completeness of $X''$ ;; Corollary 4.3-4 ## Refleksif: $C(X)=X''$, yani her $g\\in X''$ bir $Cx$'tir.]] $g=Cx$ for some $x\\in X$, // and then $\\|x\\|=\\|Cx\\|=1$ and $f(x)=(Cx)(f)=g(f)=\\|f\\|$."
+          ]
+        },
+        {
+          "label": "(c)",
+          "sk": "$X''$ dual $\\Rightarrow$ tam. $C$ izometri: $X$ tam $\\iff C(X)$ tam $\\iff C(X)$ kapalı. Refleksif $\\Rightarrow C(X)=X''$ kapalı.",
+          "s": [
+            "$X''$ is a dual space, hence [[complete ;; reflexive ;; separable ;; finite dimensional]].",
+            "If $X$ is complete, then $C(X)$, the image of $X$ under the linear isometry $C$, is complete, // and a complete subset of a metric space is [[closed ;; open ;; compact ;; bounded]].",
+            "Conversely, if $C(X)$ is closed in the complete space $X''$, it is complete.",
+            "If $(x_n)$ is Cauchy in $X$, then $(Cx_n)$ is Cauchy, // so $Cx_n\\to Cx$ for some $x\\in X$, and $\\|x_n-x\\|=$ [[$\\|Cx_n-Cx\\|$ ;; $\\|Cx_n\\|-\\|Cx\\|$ ;; $\\|x_n\\|-\\|x\\|$]] $\\to0$.",
+            "Finally, if $X$ is reflexive then [[$C(X)=X''$ ;; $C(X)\\subsetneq X''$ ;; $C(X)=X'$]] is closed, // so $X$ is a Banach space."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5.4",
+      "rank": 37,
+      "stars": 1,
+      "title": "$\\|x\\|\\le\\liminf\\|x_n\\|$; zayıf + norm $\\Rightarrow$ kuvvetli",
+      "why": "14. hafta konusu (zayıf topolojiler); 12 haftalık dönemde kesilebilir, düşük öncelik.",
+      "src": "Problem #181, #185",
+      "q": "(a) Show that if $x_n\\rightharpoonup x$ in a normed space, then $\\|x\\|\\le\\liminf_n\\|x_n\\|$.\n(b) Show that in an inner product space, if $x_n\\rightharpoonup x$ and $\\|x_n\\|\\to\\|x\\|$, then $x_n\\to x$.",
+      "sk": "(a) Yine “normu gerçekleyen fonksiyonel” (Teorem 4.3-3): $\\|f\\|=1$, $f(x)=\\|x\\|$; $|f(x_n)|\\le\\|x_n\\|$. (b) $\\|x_n-x\\|^2$'yi aç; $y\\mapsto\\langle y,x\\rangle$ sınırlı doğrusal fonksiyonel olduğu için $\\langle x_n,x\\rangle\\to\\langle x,x\\rangle$.",
+      "parts": [
+        {
+          "label": "(a)",
+          "sk": "Normu gerçekleyen $f$: $\\|f\\|=1$, $f(x)=\\|x\\|$; $|f(x_n)|\\le\\|x_n\\|$.",
+          "s": [
+            "If $x=0$ there is nothing to prove.",
+            "Otherwise take $f\\in X'$ with [[$\\|f\\|=1$ and $f(x)=\\|x\\|$ ;; $\\|f\\|=\\|x\\|$ and $f(x)=1$ ;; $\\|f\\|=1$ and $f(x)=0$ ## Teorem 4.3-3 (S3.1): normu gerçekleyen fonksiyonel.]].",
+            "Since $|f(x_n)|\\le\\|x_n\\|$, // $$\\|x\\|=f(x)=\\lim_n|f(x_n)|\\le\\liminf_n\\|x_n\\|.$$"
+          ]
+        },
+        {
+          "label": "(b)",
+          "sk": "$y\\mapsto\\langle y,x\\rangle$ sınırlı fonksiyonel $\\Rightarrow\\langle x_n,x\\rangle\\to\\|x\\|^2$; $\\|x_n-x\\|^2$'yi aç.",
+          "s": [
+            "Since $y\\mapsto\\langle y,x\\rangle$ is a [[bounded linear functional ;; conjugate-linear functional ;; projection ;; isometry ## Zayıf yakınsama yalnızca $X'$'nün elemanlarında $f(x_n)\\to f(x)$ verir; $y\\mapsto\\langle y,x\\rangle$ doğrusal ve (Cauchy–Schwarz ile) sınırlı.]], // $\\langle x_n,x\\rangle\\to\\langle x,x\\rangle=\\|x\\|^2$.",
+            "Hence $$\\|x_n-x\\|^2=\\|x_n\\|^2-2\\operatorname{Re}\\langle x_n,x\\rangle+\\|x\\|^2\\ \\to\\ \\|x\\|^2-2\\|x\\|^2+\\|x\\|^2=0.$$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6.2",
+      "rank": 38,
+      "stars": 1,
+      "title": "$Y$ Banach $\\Rightarrow B(X,Y)$ Banach",
+      "why": "Geçen yıl vizede soruldu (S2); vize destesindeki S7 ile aynı teorem. Kritik hamle: $\\|T_nx-T_mx\\|\\le\\varepsilon\\|x\\|$'te $m\\to\\infty$.",
+      "src": "Kreyszig Teorem 2.10-2 · Geçen yıl soruldu (vize S2)",
+      "q": "Let $X$ be a normed space and $Y$ a Banach space. Show that $B(X,Y)$ is a Banach space.",
+      "sk": "Tamlık ispatlarının standart üç adımı: (1) Cauchy dizisinden aday limit üret (noktasal limit, $Y$ tam); (2) adayın uzayda olduğunu göster (doğrusal ve sınırlı); (3) yakınsamanın uzayın normunda olduğunu göster. Kritik hamle: $\\|T_nx-T_mx\\|\\le\\varepsilon\\|x\\|$'te $m\\to\\infty$; bu (2)'yi ve (3)'ü birlikte verir. Özel durum $Y=\\mathbb{K}$: $X'$ hep Banach.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Aday limit: $(T_nx)$ Cauchy, $Y$ tam $\\Rightarrow Tx=\\lim_nT_nx$; doğrusal.",
+          "s": [
+            "Let $(T_n)$ be Cauchy in $B(X,Y)$.",
+            "For each $x$, $\\|T_nx-T_mx\\|\\le$ [[$\\|T_n-T_m\\|\\|x\\|$ ;; $\\|T_n-T_m\\|+\\|x\\|$ ;; $\\|T_n\\|\\|x\\|$]], // so $(T_nx)$ is Cauchy in $Y$ and converges since [[$Y$ is complete ;; $X$ is complete ;; $B(X,Y)$ is complete ## Limit $Y$'de alınıyor; $B(X,Y)$'nin tamlığı ispatlanan şey.]]; define $Tx=\\lim_nT_nx$.",
+            "$T$ is linear by [[linearity of limits ;; continuity of the norm ;; completeness of $Y$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$\\|T_nx-T_mx\\|\\le\\varepsilon\\|x\\|$'te $m\\to\\infty$: $\\|T_nx-Tx\\|\\le\\varepsilon\\|x\\|$.",
+          "s": [
+            "Given $\\varepsilon>0$, choose $N$ with $\\|T_n-T_m\\|<\\varepsilon$ for $n,m\\ge N$.",
+            "Then $\\|T_nx-T_mx\\|\\le\\varepsilon\\|x\\|$; // letting [[$m\\to\\infty$ ;; $n\\to\\infty$ ;; $\\varepsilon\\to0$ ;; $N\\to\\infty$]], $\\|T_nx-Tx\\|\\le\\varepsilon\\|x\\|$ for all $x$ and $n\\ge N$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$T=T_n-(T_n-T)\\in B(X,Y)$ ve $\\|T_n-T\\|\\le\\varepsilon$.",
+          "s": [
+            "Hence $T_n-T$ is bounded, // so $T=$ [[$T_n-(T_n-T)$ ;; $T_n+(T_n-T)$ ;; $(T_n-T)-T_n$]] $\\in B(X,Y)$, and $\\|T_n-T\\|\\le\\varepsilon$ for $n\\ge N$, i.e. $T_n\\to T$ in $B(X,Y)$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6.3",
+      "rank": 39,
+      "stars": 1,
+      "title": "Banach uzayında mutlak yakınsak seri yakınsar",
+      "why": "Geçen yıl vizede soruldu (S1). Kısmi toplamların Cauchy olduğunu göster: üçgen eşitsizliği farkları yakınsak reel serinin kuyruğuyla sınırlar. Tersi (Problem #18) vize destesinde S2.",
+      "src": "Problem #17–18 · Kreyszig 2.3 (problemler) · Geçen yıl soruldu (vize S1)",
+      "q": "Show that if $X$ is a Banach space and $x_n\\in X$ satisfy $\\sum_{n=1}^\\infty\\|x_n\\|<\\infty$, then $\\sum_{n=1}^\\infty x_n$ is a convergent series in $X$.",
+      "sk": "Kısmi toplamlar $s_n=\\sum_{k\\le n}x_k$, $\\sigma_n=\\sum_{k\\le n}\\|x_k\\|$. Üçgen eşitsizliği farkları yakınsak reel serinin kuyruğuyla sınırlar: $\\|s_n-s_m\\|\\le\\sigma_n-\\sigma_m$. $(\\sigma_n)$ $\\mathbb{R}$'de yakınsak $\\Rightarrow$ Cauchy $\\Rightarrow(s_n)$ Cauchy; $X$ Banach $\\Rightarrow$ yakınsar. Tersi de doğru (Problem #18): bir normlu uzay ancak ve ancak her mutlak yakınsak seri yakınsıyorsa tamdır; ispatında $\\|x_{n_{k+1}}-x_{n_k}\\|<2^{-k}$ olan bir alt dizi seçilir.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$s_n=\\sum_{k\\le n}x_k$, $\\sigma_n=\\sum_{k\\le n}\\|x_k\\|$; üçgen eşitsizliği: $\\|s_n-s_m\\|\\le\\sigma_n-\\sigma_m$.",
+          "s": [
+            "Let $s_n=\\sum_{k=1}^nx_k$ and $\\sigma_n=\\sum_{k=1}^n\\|x_k\\|$.",
+            "For $n>m$, by the [[triangle inequality ;; Schwarz inequality ;; parallelogram law ;; completeness of $X$]] // $$\\|s_n-s_m\\|=\\Big\\|\\sum_{k=m+1}^nx_k\\Big\\|\\le\\sum_{k=m+1}^n\\|x_k\\|=\\sigma_n-\\sigma_m.$$"
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$(\\sigma_n)$ $\\mathbb{R}$'de yakınsak $\\Rightarrow$ Cauchy: $\\sigma_n-\\sigma_m<\\varepsilon$ ($n>m\\ge N$).",
+          "s": [
+            "Since $(\\sigma_n)$ converges in [[$\\mathbb{R}$ ;; $X$ ;; $\\ell^1$ ;; $X'$ ## $\\sigma_n$ reel sayılar: normların serisi varsayım gereği yakınsak.]], it is Cauchy: // for $\\varepsilon>0$ there is $N$ with $\\sigma_n-\\sigma_m<\\varepsilon$ for $n>m\\ge N$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "$(s_n)$ $X$'te Cauchy; $X$ Banach $\\Rightarrow s_n\\to s\\in X$.",
+          "s": [
+            "Hence $(s_n)$ is Cauchy in $X$, // and since [[$X$ is Banach ;; $\\sum\\|x_n\\|<\\infty$ ;; $(\\sigma_n)$ converges ;; $x_n\\to0$ ## Cauchy dizisinin yakınsaması tamlıktan: $X$ Banach.]], $s_n\\to s\\in X$, i.e. $\\sum_nx_n$ converges."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6.4",
+      "rank": 40,
+      "stars": 1,
+      "title": "İntegral operatörünün normu: $y(t)=\\int_0^t\\tau x(\\tau)\\,d\\tau$",
+      "why": "Geçen yıl vizede soruldu (S3; vize destesinde S11). Operatör normunun iki adımı: üst sınır için $|x(\\tau)|\\le\\|x\\|$ koy, alt sınır için sınırı gerçekleyen $x$ bul (burada $x\\equiv1$).",
+      "src": "Kreyszig 2.7 tipi alıştırma · Geçen yıl soruldu (vize S3)",
+      "q": "Let $X=C[0,2]$ with the sup-norm. Define $T:X\\to X$ by $Tx=y$, where $y(t)=\\int_0^t\\tau\\,x(\\tau)\\,d\\tau$. Show that $T$ is linear and bounded, and find $\\|T\\|$.",
+      "sk": "Operatör normu hesabının iki adımı: üst sınır için $|x(\\tau)|\\le\\|x\\|$ koyup integrali hesapla, $\\frac{t^2}2\\le2$; alt sınır için bu sınırı gerçekleyen bir $x$ bul: $x\\equiv1$ tam eşitlik veriyor. $Tx$'in gerçekten $C[0,2]$'de (sürekli) olduğunu da bir cümleyle söyle. Not: geçen yılın kâğıdında “Show that $f$ is linear and bounded. Find $\\|f\\|$” yazıyor; $f$, $T$'nin yazım hatası.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "$\\tau x(\\tau)$ sürekli $\\Rightarrow y$ sürekli (hatta türevli), $Tx\\in X$; lineerlik integralden.",
+          "s": [
+            "For $x\\in C[0,2]$ the integrand $\\tau x(\\tau)$ is continuous, // so $y(t)=\\int_0^t\\tau x(\\tau)\\,d\\tau$ is [[continuous ;; bounded by $\\|x\\|$ ;; constant ;; equal to $x$ ## $Tx$'in $X=C[0,2]$'de olduğunu söylemek gerek: sürekli fonksiyonun integrali sürekli (hatta türevli).]] (even differentiable) on $[0,2]$; thus $Tx\\in X$.",
+            "Linearity follows from [[linearity of the integral ;; continuity of $x$ ;; the sup-norm ;; the bound $t\\le2$]]: $T(\\alpha x_1+\\beta x_2)=\\alpha Tx_1+\\beta Tx_2$."
+          ]
+        },
+        {
+          "label": "Bound:",
+          "sk": "$|(Tx)(t)|\\le\\|x\\|\\int_0^t\\tau\\,d\\tau=\\frac{t^2}2\\|x\\|\\le2\\|x\\|$.",
+          "s": [
+            "for $t\\in[0,2]$, $$|(Tx)(t)|\\le\\int_0^t\\tau|x(\\tau)|\\,d\\tau\\le\\|x\\|\\int_0^t\\tau\\,d\\tau=\\frac{t^2}2\\|x\\|\\le2\\|x\\|.$$",
+            "So $\\|Tx\\|\\le$ [[$2\\|x\\|$ ;; $\\|x\\|$ ;; $4\\|x\\|$ ;; $\\tfrac12\\|x\\|$ ## $t\\le2$ iken $t^2/2\\le2$.]]; // $T$ is bounded and $\\|T\\|\\le2$."
+          ]
+        },
+        {
+          "label": "Norm:",
+          "sk": "$x_0\\equiv1$: $\\|x_0\\|=1$, $(Tx_0)(t)=t^2/2$, $\\|Tx_0\\|=2\\Rightarrow\\|T\\|=2$.",
+          "s": [
+            "for [[$x_0\\equiv1$ ;; $x_0(t)=t/2$ ;; $x_0(t)=1-t/2$ ;; $x_0(t)=t^2/4$ ## Üst sınırdaki $|x(\\tau)|\\le\\|x\\|$ adımında eşitlik için $|x|$ her yerde en büyük değerini almalı: $x\\equiv1$.]] we have $\\|x_0\\|=1$ and $(Tx_0)(t)=t^2/2$, // so $\\|Tx_0\\|=2$. Hence $\\|T\\|=2$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6.5",
+      "rank": 41,
+      "stars": 1,
+      "title": "$c_0'\\cong\\ell^1$ ($c_0$'ın duali $\\ell^1$)",
+      "why": "Geçen yılın vize ekstra sorusu (vize destesinde S24). Dual uzay bulmanın şablonu: eşlemeyi yaz, izometri (test dizileri), örtenlik ($b_k=f(e_k)$).",
+      "src": "Problem #84 · Kreyszig 2.10 (problemler) · Geçen yıl soruldu (vize Ekstra)",
+      "q": "Let $c_0$ be the subspace of $\\ell^\\infty$ consisting of sequences converging to $0$. Show that the dual of $c_0$ is (isometrically) isomorphic to $\\ell^1$.",
+      "sk": "Şablon ($(\\ell^1)'\\cong\\ell^\\infty$, $(\\ell^p)'\\cong\\ell^q$ gibi): (1) Eşleme: $b\\in\\ell^1$'e $f_b(x)=\\sum_kx_kb_k$. (2) $\\|f_b\\|\\le\\|b\\|_1$ kolay; $\\|f_b\\|\\ge\\|b\\|_1$ test dizileriyle: $k\\le n$, $b_k\\ne0$ için $x^{(n)}_k=\\overline{b_k}/|b_k|$, diğer koordinatlar $0$ ($c_0$'da, normu $\\le1$, $f_b(x^{(n)})=\\sum_{k\\le n}|b_k|$). İzometri $\\Rightarrow$ birebir. (3) Örtenlik: $f\\in c_0'$ için $b_k=f(e_k)$; $c_0$'da $x=\\sum_kx_ke_k$ normda (!) olduğundan süreklilikle $f=f_b$; aynı test dizileri $b\\in\\ell^1$ verir. Dikkat: $\\ell^\\infty$'da $x=\\sum x_ke_k$ normda doğru değil; $(\\ell^\\infty)'$, $\\ell^1$'den büyük.",
+      "parts": [
+        {
+          "label": "",
+          "sk": "Eşleme $f_b(x)=\\sum_kx_kb_k$; $\\sum_k|x_kb_k|\\le\\|x\\|_\\infty\\|b\\|_1\\Rightarrow\\|f_b\\|\\le\\|b\\|_1$; $\\Phi:b\\mapsto f_b$ lineer.",
+          "s": [
+            "For $b=(b_k)\\in\\ell^1$ define $f_b(x)=\\sum_kx_kb_k$ for $x\\in c_0$.",
+            "Since $\\sum_k|x_kb_k|\\le$ [[$\\|x\\|_\\infty\\|b\\|_1$ ;; $\\|x\\|_1\\|b\\|_\\infty$ ;; $\\|x\\|_\\infty\\|b\\|_\\infty$ ;; $\\|x\\|_2\\|b\\|_2$ ## $|x_k|\\le\\|x\\|_\\infty$ ve $\\sum_k|b_k|=\\|b\\|_1$.]], // $f_b$ is a well-defined linear functional with $\\|f_b\\|\\le\\|b\\|_1$.",
+            "The map $\\Phi:\\ell^1\\to c_0'$, $b\\mapsto f_b$, is linear."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Test dizisi $x^{(n)}=(s_1,\\dots,s_n,0,\\dots)$, $s_k=\\overline{b_k}/|b_k|$: $\\|x^{(n)}\\|_\\infty\\le1$, $f_b(x^{(n)})=\\sum_{k\\le n}|b_k|\\Rightarrow\\|f_b\\|=\\|b\\|_1$.",
+          "s": [
+            "For $n\\in\\mathbb{N}$ let $x^{(n)}=(s_1,\\dots,s_n,0,0,\\dots)$, where $s_k=$ [[$\\overline{b_k}/|b_k|$ ;; $b_k/|b_k|$ ;; $|b_k|$ ;; $\\overline{b_k}$ ## $x_kb_k=|b_k|$ ve $|s_k|\\le1$ olsun diye: $\\overline{b_k}\\,b_k=|b_k|^2$.]] if $b_k\\ne0$ and $s_k=0$ otherwise.",
+            "Then $x^{(n)}\\in c_0$, $\\|x^{(n)}\\|_\\infty\\le1$ and $f_b(x^{(n)})=\\sum_{k\\le n}|b_k|$.",
+            "Hence $\\|f_b\\|\\ge\\sum_{k\\le n}|b_k|$ for all $n$, // so $\\|f_b\\|=\\|b\\|_1$: $\\Phi$ is [[isometric ;; onto ;; self-adjoint ;; compact]], in particular injective."
+          ]
+        },
+        {
+          "label": "Surjectivity.",
+          "sk": "Örtenlik: $b_k=f(e_k)$; $\\|x-\\sum_{k\\le n}x_ke_k\\|_\\infty=\\sup_{k>n}|x_k|\\to0\\Rightarrow f(x)=\\sum_kx_kb_k$.",
+          "s": [
+            "Let $f\\in c_0'$ and $b_k=f(e_k)$, where $e_k$ is the $k$-th unit sequence.",
+            "For $x\\in c_0$, $\\big\\|x-\\sum_{k\\le n}x_ke_k\\big\\|_\\infty=\\sup_{k>n}|x_k|\\to0$, // so by linearity and [[continuity ;; injectivity ;; isometry of $\\Phi$ ;; completeness of $c_0$ ## $x$, kesmelerinin normdaki limiti; $f$ sürekli olduğu için $f(x)=\\lim_nf(\\sum_{k\\le n}x_ke_k)$. Tam burada $c_0$ gerekir: $\\ell^\\infty$'da kesmeler normda yakınsamaz.]] $f(x)=\\sum_kx_kb_k$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "Aynı test dizileri: $\\sum_{k\\le n}|b_k|=f(x^{(n)})\\le\\|f\\|\\Rightarrow b\\in\\ell^1$, $f=f_b=\\Phi(b)$.",
+          "s": [
+            "With $x^{(n)}$ as above, $\\sum_{k\\le n}|b_k|=f(x^{(n)})\\le$ [[$\\|f\\|$ ;; $n\\|f\\|$ ;; $\\|b\\|_1$ ;; $1$ ## $\\|x^{(n)}\\|_\\infty\\le1$; $n$'den bağımsız sınır $b\\in\\ell^1$ verir.]], // so $b\\in\\ell^1$ and $f=f_b=\\Phi(b)$.",
+            "Thus $\\Phi$ is an isometric isomorphism of $\\ell^1$ onto $c_0'$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Tanımlar",
+      "rank": 42,
+      "stars": 0,
+      "extra": true,
+      "group": "Ek: Ezberlenecek tanımlar ve teorem ifadeleri",
+      "title": "Ezberlenecek tanımlar (Definitions)",
+      "why": "Sınavda sorular hep tanım açarak başlıyor; tanım çoğu zaman puanın yarısı. İngilizce ve eksiksiz yazabilmelisin.",
+      "src": "MATH421_Final_Hazirlik_v2.pdf, Ek (s. 32–33)",
+      "q": "State the definitions: bounded operator, dual space, total set, Schauder basis, Hilbert adjoint, self-adjoint, unitary and normal operators, Banach adjoint, canonical embedding, reflexive space, closed operator, weak convergence, strong operator convergence; inner product space, Hilbert space, orthogonality and orthogonal complement, convex set, orthonormal set and Fourier coefficients.",
+      "sk": "",
+      "parts": [
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Bounded operator: // $T$ linear with $\\|Tx\\|\\le c\\|x\\|$ for all $x$; $\\|T\\|=$ [[$\\sup_{\\|x\\|=1}\\|Tx\\|$ ;; $\\inf_{\\|x\\|=1}\\|Tx\\|$ ;; $\\sup_x\\|Tx\\|$ ;; $\\sup_{\\|x\\|=1}\\|x\\|$]].",
+            "Bounded $\\iff$ [[continuous ;; closed ;; injective ;; open]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Dual space: // $X'=$ [[$B(X,\\mathbb{K})$ ;; $B(\\mathbb{K},X)$ ;; $B(X,X)$]]; it is always a [[Banach space ;; Hilbert space ;; reflexive space ;; separable space ## $\\mathbb{K}$ tam olduğu için $B(X,\\mathbb{K})$ tam (S6.2), $X$ tam olmasa bile.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Total set: // $M\\subseteq X$ with [[$\\overline{\\operatorname{span}M}=X$ ;; $\\operatorname{span}M=X$ ;; $\\overline{M}=X$ ## Total: $\\operatorname{span}M$ yoğun; kapanış alınır.]].",
+            "Schauder basis: // a sequence $(e_n)$ such that every $x\\in X$ has a [[unique ;; finite ;; orthogonal]] expansion $x=\\sum_n\\alpha_ne_n$ (convergence in [[norm ;; the weak sense ;; each coordinate]])."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Hilbert adjoint: // $T^*:H_2\\to H_1$ with $\\langle Tx,y\\rangle=$ [[$\\langle x,T^*y\\rangle$ ;; $\\langle T^*y,x\\rangle$ ;; $\\langle T^*x,y\\rangle$]] for all $x\\in H_1$, $y\\in H_2$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Self-adjoint: // $T^*=T$.",
+            "Unitary: // $T$ bijective and $T^*=$ [[$T^{-1}$ ;; $T$ ;; $-T$ ;; $I$]].",
+            "Normal: // $TT^*=T^*T$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Banach adjoint: // $T':Y'\\to X'$, $(T'g)(x)=$ [[$g(Tx)$ ;; $T(g(x))$ ;; $\\overline{g(Tx)}$ ;; $g(x)$]] (Kreyszig: $T^\\times$)."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Canonical embedding: // $C:X\\to X''$, $(Cx)(f)=$ [[$f(x)$ ;; $\\|f\\|\\|x\\|$ ;; $f(Cx)$ ;; $\\overline{f(x)}$]].",
+            "Reflexive: // [[$C(X)=X''$ ;; $C(X)\\subseteq X''$ ;; $X=X'$ ;; $C(X)=X'$ ## Tanım: kanonik gömme örten, $C(X)=X''$. $C(X)\\subseteq X''$ her zaman doğru.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Closed operator: // $T:D(T)\\to Y$ whose graph $G(T)=\\{(x,Tx)\\}$ is [[closed ;; open ;; bounded ;; dense]] in $X\\times Y$; equivalently, $x_n\\in D(T)$, $x_n\\to x$, $Tx_n\\to y$ imply [[$x\\in D(T)$ and $Tx=y$ ;; $Tx_n\\to Tx$ ;; $T$ is bounded]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Weak convergence: // $x_n\\rightharpoonup x$ iff [[$f(x_n)\\to f(x)$ for all $f\\in X'$ ;; $\\|x_n-x\\|\\to0$ ;; $\\|x_n\\|\\to\\|x\\|$ ;; $f(x_n)\\to f(x)$ for some $f\\in X'$]].",
+            "Strong operator convergence: // [[$T_nx\\to Tx$ for all $x$ ;; $\\|T_n-T\\|\\to0$ ;; $f(T_nx)\\to f(Tx)$ for all $f$ and $x$ ## $\\|T_n-T\\|\\to0$ düzgün (norm) yakınsama; $f(T_nx)\\to f(Tx)$ zayıf operatör yakınsaması.]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Inner product space: // a vector space with a map $\\langle\\cdot,\\cdot\\rangle$ such that $\\langle\\alpha x+y,z\\rangle=\\alpha\\langle x,z\\rangle+\\langle y,z\\rangle$, $\\langle x,y\\rangle=$ [[$\\overline{\\langle y,x\\rangle}$ ;; $\\langle y,x\\rangle$ ;; $-\\langle y,x\\rangle$ ;; $\\langle\\overline{y},\\overline{x}\\rangle$ ## Eşlenik simetri; reel uzayda simetriye indirgenir.]], and $\\langle x,x\\rangle\\ge0$ with equality iff $x=0$; induced norm $\\|x\\|=\\sqrt{\\langle x,x\\rangle}$.",
+            "Hilbert space: // a [[complete ;; separable ;; finite-dimensional ;; reflexive]] inner product space."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Orthogonality: // $x\\perp y$ iff $\\langle x,y\\rangle=0$; $M^\\perp=$ [[$\\{x:\\ \\langle x,m\\rangle=0\\text{ for all }m\\in M\\}$ ;; $\\{x:\\ \\langle x,m\\rangle=0\\text{ for some }m\\in M\\}$ ;; $\\{x:\\ \\|x\\|=1\\}$ ;; $X\\setminus M$]].",
+            "Convex set: // $x,y\\in M$, [[$t\\in[0,1]$ ;; $t\\in\\mathbb{R}$ ;; $t\\in\\{0,1\\}$ ;; $t>0$ ## Doğru parçası: $t\\in[0,1]$. Her $t\\in\\mathbb{R}$ için olsaydı doğrunun tamamı (afin küme) olurdu.]] $\\Rightarrow tx+(1-t)y\\in M$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Orthonormal set: // $\\langle e_\\alpha,e_\\beta\\rangle=0$ for $\\alpha\\ne\\beta$ and [[$\\|e_\\alpha\\|=1$ ;; $\\|e_\\alpha\\|\\le1$ ;; $e_\\alpha\\ne0$ ;; $\\langle e_\\alpha,e_\\alpha\\rangle=0$ ## Ortogonal: yalnızca diklik. Ortonormal: diklik ve birim norm.]]; the numbers $\\langle x,e_k\\rangle$ are the [[Fourier coefficients ;; eigenvalues ;; partial sums ;; projections]] of $x$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Teoremler",
+      "rank": 43,
+      "stars": 0,
+      "extra": true,
+      "group": "Ek: Ezberlenecek tanımlar ve teorem ifadeleri",
+      "title": "Teorem ifadeleri (Theorems)",
+      "why": "Kullanacağın büyük teoremi adıyla söyle ve hipotezlerini kontrol et: “$X$ Banach olduğu için UBP” gibi.",
+      "src": "MATH421_Final_Hazirlik_v2.pdf, Ek (s. 32–33)",
+      "q": "State the theorems with their hypotheses: projection theorem (3.3-4), Riesz representation (3.8-1), Hahn–Banach (4.3-2) and its corollaries (4.3-3, 4.3-4), uniform boundedness (4.7-3), open mapping / bounded inverse (4.12), closed graph (4.13-2); Schwarz, triangle and parallelogram (3.1, 3.2-1), minimizing vector (3.3-1, 3.3-2), Bessel / Parseval (3.4-6, 3.6-3).",
+      "sk": "",
+      "parts": [
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Projection theorem (3.3-4): // if $Y$ is a [[closed ;; dense ;; proper ;; arbitrary]] subspace of a Hilbert space $H$, then $H=Y\\oplus Y^\\perp$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Riesz representation (3.8-1): // every $f\\in H'$ has the form $f(x)=$ [[$\\langle x,z\\rangle$ ;; $\\langle z,x\\rangle$ ;; $\\|z\\|\\|x\\|$ ## $\\langle z,x\\rangle$ $x$'te eşlenik-doğrusal olurdu.]] for a unique $z\\in H$, and [[$\\|z\\|=\\|f\\|$ ;; $\\|z\\|\\le\\|f\\|$ ;; $\\|z\\|=1$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Hahn–Banach (4.3-2): // a bounded linear functional on a subspace $Z\\subseteq X$ extends to all of $X$ with [[the same norm ;; a smaller norm ;; norm 1 ;; the same kernel]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Corollaries (4.3-3, 4.3-4): // if $x_0\\ne0$ there is $f\\in X'$ with [[$\\|f\\|=1$, $f(x_0)=\\|x_0\\|$ ;; $\\|f\\|=\\|x_0\\|$, $f(x_0)=1$ ;; $\\|f\\|=1$, $f(x_0)=0$]]; and $\\|x\\|=$ [[$\\sup_{f\\ne0}|f(x)|/\\|f\\|$ ;; $\\inf_{f\\ne0}|f(x)|/\\|f\\|$ ;; $\\sup_{f\\ne0}\\|f\\|/|f(x)|$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Uniform boundedness (4.7-3): // $X$ [[Banach ;; normed ;; Hilbert ;; reflexive ## UBP'nin tamlık şartı tanım uzayında: $X$ Banach; $Y$ normlu yeter.]], $T_n\\in B(X,Y)$ and $\\sup_n\\|T_nx\\|<\\infty$ for each $x$ $\\Rightarrow\\sup_n\\|T_n\\|<\\infty$."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Open mapping / bounded inverse (4.12): // $X,Y$ Banach and $T\\in B(X,Y)$ [[onto ;; injective ;; closed ;; compact]] $\\Rightarrow T$ is open; if $T$ is bijective, $T^{-1}$ is bounded."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Closed graph (4.13-2): // $X,Y$ Banach, $T:D(T)\\to Y$ closed and [[$D(T)$ closed in $X$ ;; $D(T)$ dense in $X$ ;; $R(T)$ closed in $Y$ ;; $T$ injective]] $\\Rightarrow T$ is bounded."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Schwarz, triangle, parallelogram (3.1, 3.2-1): // $|\\langle x,y\\rangle|\\le\\|x\\|\\|y\\|$; $\\|x+y\\|\\le\\|x\\|+\\|y\\|$; $\\|x+y\\|^2+\\|x-y\\|^2=$ [[$2(\\|x\\|^2+\\|y\\|^2)$ ;; $\\|x\\|^2+\\|y\\|^2$ ;; $4\\langle x,y\\rangle$ ;; $2\\|x\\|\\|y\\|$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Minimizing vector (3.3-1, 3.3-2): // if $M\\ne\\emptyset$ is [[convex and complete ;; closed and bounded ;; compact ;; dense ## Hipotezler: boş olmayan, konveks, tam. Konvekslik olmadan teklik (ve sonsuz boyutta varlık) bozulabilir.]], every $x$ has a unique nearest point $y\\in M$; if $M=Y$ is a subspace, $y$ is characterized by [[$x-y\\perp Y$ ;; $y\\perp Y$ ;; $x\\perp Y$ ;; $\\|y\\|=\\|x\\|$]]."
+          ]
+        },
+        {
+          "label": "",
+          "sk": "",
+          "s": [
+            "Bessel / Parseval (3.4-6, 3.6-3): // $\\sum_k|\\langle x,e_k\\rangle|^2\\le\\|x\\|^2$; in a Hilbert space equality holds for all $x$ iff $(e_k)$ is [[total ;; orthonormal ;; bounded ;; finite ## Parseval her $x$ için $\\iff(e_k)$ total (S0.14). Ortonormallik zaten varsayım.]]."
+          ]
+        }
+      ]
+    }
+  ]
+}
